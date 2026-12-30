@@ -1,0 +1,153 @@
+[
+  {
+    "name": "rag-document-qa-assistant",
+    "owner": "Akash12740",
+    "url": "https://github.com/Akash12740/rag-document-qa-assistant",
+    "demo": "https://huggingface.co/spaces/Akash12740/rag-document-qa-demo",
+    "writeup": "./projects/rag-document-qa.html",
+    "type": "Original",
+    "language": "Python",
+    "updated": "2026-11-13",
+    "description": "FAISS vector search RAG pipeline with cosine similarity gating (0.25) and citation-grounded prompts."
+  },
+  {
+    "name": "fake-news-detection-nlp",
+    "owner": "Akash12740",
+    "url": "https://github.com/Akash12740/fake-news-detection-nlp",
+    "writeup": "./projects/fake-news-detection.html",
+    "type": "Original",
+    "language": "Python",
+    "updated": "2026-11-13",
+    "description": "NLTK preprocessing, sublinear (1,2)-gram TF-IDF, and 5-fold GridSearchCV across three classifiers (95% reported accuracy)."
+  },
+  {
+    "name": "energy-demand-time-series-forecasting",
+    "owner": "Akash12740",
+    "url": "https://github.com/Akash12740/energy-demand-time-series-forecasting",
+    "writeup": "./projects/energy-forecasting.html",
+    "type": "Original",
+    "language": "Python",
+    "updated": "2026-11-13",
+    "description": "ADF stationarity testing and 24-month out-of-sample AR/MA/ARIMA/SARIMA forecasting benchmark."
+  },
+  {
+    "name": "SmartHelioDS",
+    "owner": "Akash12740",
+    "url": "https://github.com/Akash12740/SmartHelioDS",
+    "writeup": "./projects/smarthelio-solar-ml.html",
+    "type": "Original",
+    "language": "Jupyter Notebook",
+    "updated": "2025-06-29",
+    "description": "Tilted-roof chimney shadow geometry (pvlib vs pysolar) and 3-model unsupervised PV anomaly detection."
+  },
+  {
+    "name": "ashu-website",
+    "owner": "aksainibits-ai",
+    "url": "https://github.com/aksainibits-ai/ashu-website",
+    "demo": "https://ashu-website-two.vercel.app",
+    "type": "Original",
+    "language": "TypeScript",
+    "updated": "2026-12-22",
+    "description": "TypeScript web project deployed on Vercel."
+  },
+  {
+    "name": "akash12740.github.io",
+    "owner": "Akash12740",
+    "url": "https://github.com/Akash12740/akash12740.github.io",
+    "demo": "https://akash12740.github.io/",
+    "type": "Original",
+    "language": "HTML",
+    "updated": "2026-12-30",
+    "description": "Separate consulting, notes, and tutoring website."
+  },
+  {
+    "name": "python-for-Data-science-akash",
+    "owner": "Akash12740",
+    "url": "https://github.com/Akash12740/python-for-Data-science-akash",
+    "type": "Original",
+    "language": "Jupyter Notebook",
+    "updated": "2025-06-18",
+    "description": "Collection of 56+ Python for data science practice notebooks, data files, and Streamlit setup."
+  },
+  {
+    "name": "Akashsaini.github.io",
+    "owner": "Akash12740",
+    "url": "https://github.com/Akash12740/Akashsaini.github.io",
+    "type": "Original",
+    "language": "HTML",
+    "updated": "2025-06-11",
+    "description": "Earlier personal portfolio site."
+  },
+  {
+    "name": "Brancechatbot",
+    "owner": "Akash12740",
+    "url": "https://github.com/Akash12740/Brancechatbot",
+    "type": "Original",
+    "language": "\u2014",
+    "updated": "2023-07-23",
+    "description": "Chatbot repository (2023)."
+  },
+  {
+    "name": "Akash12740",
+    "owner": "Akash12740",
+    "url": "https://github.com/Akash12740/Akash12740",
+    "type": "Original",
+    "language": "Jupyter Notebook",
+    "updated": "2021-11-02",
+    "description": "GitHub profile README config."
+  },
+  {
+    "name": "Swecha-voice",
+    "owner": "Akash12740",
+    "url": "https://github.com/Akash12740/Swecha-voice",
+    "type": "Original",
+    "language": "\u2014",
+    "updated": "2021-08-01",
+    "description": "Reference link to the Swecha Voice speech recognition project."
+  },
+  {
+    "name": "hyperspectral-reconstruction",
+    "owner": "Akash12740",
+    "url": "https://github.com/Akash12740/hyperspectral-reconstruction",
+    "type": "Fork",
+    "language": "\u2014",
+    "updated": "2020-05-17",
+    "description": "Reconstructing 31-band hyperspectral imagery from 3-band RGB input."
+  },
+  {
+    "name": "PRMLT",
+    "owner": "Akash12740",
+    "url": "https://github.com/Akash12740/PRMLT",
+    "type": "Fork",
+    "language": "\u2014",
+    "updated": "2023-04-11",
+    "description": "MATLAB implementations of algorithms from Bishop PRML."
+  },
+  {
+    "name": "FakeNewsNet",
+    "owner": "Akash12740",
+    "url": "https://github.com/Akash12740/FakeNewsNet",
+    "type": "Fork",
+    "language": "\u2014",
+    "updated": "2022-03-11",
+    "description": "Dataset repository for fake news detection research."
+  },
+  {
+    "name": "nirmaan_bits",
+    "owner": "Akash12740",
+    "url": "https://github.com/Akash12740/nirmaan_bits",
+    "type": "Fork",
+    "language": "\u2014",
+    "updated": "2021-07-06",
+    "description": "Django site for Nirmaan Organization, BITS Pilani Chapter."
+  },
+  {
+    "name": "gettingStartedWithGitHubInBITSP",
+    "owner": "Akash12740",
+    "url": "https://github.com/Akash12740/gettingStartedWithGitHubInBITSP",
+    "type": "Fork",
+    "language": "\u2014",
+    "updated": "2021-04-23",
+    "description": "BITS Pilani GitHub onboarding repo."
+  }
+]

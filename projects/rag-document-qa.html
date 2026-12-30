@@ -3,184 +3,119 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RAG Document Q&amp;A Assistant — akash_saini</title>
-  <meta name="description" content="Case study: Citation-grounded Retrieval-Augmented Generation pipeline using Sentence-Transformers, FAISS IndexFlatIP cosine gating, and INSUFFICIENT_CONTEXT abstention.">
-  <meta property="og:type" content="article">
+  <title>RAG Document Q&amp;A Assistant — Akash Saini</title>
+  <meta name="description" content="Notes on a FAISS-backed RAG pipeline with cosine similarity gating (0.25), citation-grounded prompts, and INSUFFICIENT_CONTEXT abstention.">
   <meta property="og:title" content="RAG Document Q&amp;A Assistant — Akash Saini">
-  <meta property="og:description" content="Overlapping semantic chunking, FAISS inner-product cosine retrieval, min_score=0.25 gating, and mandatory [doc_id | chunk] citations.">
   <meta property="og:image" content="https://aksainibits-ai.github.io/portfolio/assets/img/og-preview.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090C10' stroke='%2338BDF8' stroke-width='2'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%2338BDF8'%3E%3E_%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/styles.css">
   <script src="../assets/js/main.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231f2328'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='14' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EAS%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="site-logo" href="../index.html">
-        <span class="logo-prompt" aria-hidden="true">&gt;_</span>
-        <span>akash_saini</span>
-        <span class="logo-role">// ai-ml</span>
-      </a>
-      <nav class="site-nav" aria-label="Primary">
-        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-          <span>menu</span>
-        </button>
-        <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="../index.html#work" aria-current="page">projects</a></li>
-          <li><a href="../index.html#experience">experience</a></li>
-          <li><a href="../index.html#skills">stack</a></li>
-          <li><a href="../index.html#contact">contact</a></li>
-          <li><a class="nav-resume" href="../assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">resume.pdf &#8599;</a></li>
-        </ul>
+    <div class="wrap header-row">
+      <a class="brand" href="../index.html">Akash Saini</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#projects" aria-current="page">Projects</a>
+        <a href="../index.html#repositories">Repositories</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
       </nav>
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="case-hero">
-      <div class="prose-container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">&larr; overview</a>
-          <span aria-hidden="true">/</span>
-          <a href="../index.html#work">projects</a>
-          <span aria-hidden="true">/</span>
-          <span>rag-document-qa</span>
-        </nav>
-
-        <span class="eyebrow">// CASE_STUDY_01 &middot; LLM &amp; RETRIEVAL</span>
-        <h1 class="case-title">RAG Document Q&amp;A Assistant</h1>
-        <p class="case-tldr">
-          A lightweight Retrieval-Augmented Generation pipeline that mitigates out-of-context hallucinations through normalized FAISS vector search, cosine similarity gating, and mandatory passage-level citations.
-        </p>
-
-        <div class="case-actions">
-          <a class="btn btn-primary" href="https://huggingface.co/spaces/Akash12740/rag-document-qa-demo" target="_blank" rel="noopener noreferrer">Open Live HF Demo &#8599;</a>
-          <a class="btn btn-secondary" href="https://github.com/Akash12740/rag-document-qa-assistant" target="_blank" rel="noopener noreferrer">View Source on GitHub &#8599;</a>
-        </div>
-
-        <dl class="meta-strip">
-          <div class="meta-cell">
-            <dt>Domain</dt>
-            <dd>Applied LLM / Grounded QA</dd>
-          </div>
-          <div class="meta-cell">
-            <dt>Core Stack</dt>
-            <dd>Python, FAISS, Sentence-Transformers, NumPy</dd>
-          </div>
-          <div class="meta-cell">
-            <dt>Key Mechanism</dt>
-            <dd><code>min_score=0.25</code> gate + abstention</dd>
-          </div>
-          <div class="meta-cell">
-            <dt>Deployment</dt>
-            <dd>Hugging Face Space (Live)</dd>
-          </div>
-        </dl>
+  <main id="main" class="article-wrap">
+    <div class="article-head">
+      <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#projects">Projects</a> / RAG Document Q&amp;A</div>
+      <h1>RAG Document Q&amp;A Assistant</h1>
+      <p>A lightweight Retrieval-Augmented Generation pipeline using normalized Sentence-Transformers embeddings, FAISS inner-product search, and a cosine similarity threshold gate to avoid unsupported answers.</p>
+      <div class="article-links">
+        <a href="https://huggingface.co/spaces/Akash12740/rag-document-qa-demo" target="_blank" rel="noopener noreferrer">Live demo (Hugging Face)</a>
+        <a href="https://github.com/Akash12740/rag-document-qa-assistant" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
       </div>
-    </section>
+      <dl class="kv-strip">
+        <div><dt>Domain</dt><dd>Grounded QA / RAG</dd></div>
+        <div><dt>Stack</dt><dd>Python, FAISS, Sentence-Transformers</dd></div>
+        <div><dt>Threshold</dt><dd><code>min_score=0.25</code></dd></div>
+        <div><dt>Demo</dt><dd>Hugging Face Space</dd></div>
+      </dl>
+    </div>
 
-    <div class="case-body prose-container">
-      <section class="case-section" aria-labelledby="rag-problem">
-        <h2 id="rag-problem">Problem &amp; Constraints</h2>
-        <p>
-          Standard RAG prototypes pass the top-<em>k</em> nearest vectors straight to a language model regardless of whether any passage actually answers the query. When a user asks an out-of-scope question, the model receives noisy context and still generates a confident, unsupported answer.
-        </p>
-        <p>
-          This pipeline targets three concrete constraints: preserve context across chunk boundaries, enforce a numeric relevance gate before prompt assembly, and attach traceable source identifiers so every claim can be audited back to the exact passage.
-        </p>
+    <div class="article-body">
+      <section>
+        <h2>Problem</h2>
+        <p>Basic RAG setups pass the top-<em>k</em> nearest vectors straight to a model even when none of the passages answer the question. On out-of-scope queries, the model still generates a plausible-sounding response.</p>
+        <p>The goal here is straightforward: keep context intact across chunk boundaries, reject low-similarity hits before building the prompt, and force every passage to carry a traceable <code>[doc_id | chunk]</code> label.</p>
       </section>
 
-      <section class="case-section" aria-labelledby="rag-arch">
-        <h2 id="rag-arch">System Architecture</h2>
-        <div class="diagram-card">
-          <svg viewBox="0 0 720 174" role="img" aria-labelledby="rag-svg-title rag-svg-desc">
-            <title id="rag-svg-title">RAG Document Q&amp;A Pipeline Architecture</title>
-            <desc id="rag-svg-desc">Documents flow through overlapping 350-word chunking, all-MiniLM-L6-v2 L2-normalized embeddings, and FAISS IndexFlatIP. Queries pass a 0.25 similarity threshold gate leading either to INSUFFICIENT_CONTEXT abstention or a citation-grounded prompt.</desc>
+      <section>
+        <h2>Architecture</h2>
+        <div class="diagram">
+          <svg viewBox="0 0 720 170" role="img" aria-labelledby="rag-t rag-d">
+            <title id="rag-t">RAG Document Q&amp;A pipeline</title>
+            <desc id="rag-d">Documents are chunked (350 words, 60 overlap), encoded with all-MiniLM-L6-v2, indexed in FAISS IndexFlatIP, and queried through a 0.25 similarity gate yielding either a citation prompt or INSUFFICIENT_CONTEXT.</desc>
             <defs>
-              <marker id="arrow-rag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"></path>
+              <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2328"></path>
               </marker>
             </defs>
+            <rect x="10" y="18" width="128" height="52" rx="4" fill="#f6f8fa" stroke="#8c959f"></rect>
+            <text x="74" y="40" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1f2328">Source Docs</text>
+            <text x="74" y="56" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#59636e">doc_id : text</text>
+            <line x1="138" y1="44" x2="168" y2="44" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-r)"></line>
 
-            <!-- Row 1 -->
-            <rect x="10" y="18" width="128" height="54" rx="6" fill="#11161F" stroke="#323D52"></rect>
-            <text x="74" y="41" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#F1F5F9">Source Docs</text>
-            <text x="74" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#9BA7B8">doc_id : text</text>
+            <rect x="170" y="18" width="142" height="52" rx="4" fill="#f6f8fa" stroke="#8c959f"></rect>
+            <text x="241" y="40" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1f2328">Sliding Chunking</text>
+            <text x="241" y="56" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#59636e">350w / 60w overlap</text>
+            <line x1="312" y1="44" x2="342" y2="44" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-r)"></line>
 
-            <line x1="138" y1="45" x2="168" y2="45" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-rag)"></line>
+            <rect x="344" y="18" width="160" height="52" rx="4" fill="#f6f8fa" stroke="#8c959f"></rect>
+            <text x="424" y="40" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1f2328">L2-Norm Embeddings</text>
+            <text x="424" y="56" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#59636e">all-MiniLM-L6-v2</text>
+            <line x1="504" y1="44" x2="534" y2="44" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-r)"></line>
 
-            <rect x="170" y="18" width="142" height="54" rx="6" fill="#11161F" stroke="#323D52"></rect>
-            <text x="241" y="41" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#F1F5F9">Sliding Chunking</text>
-            <text x="241" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#9BA7B8">350w / 60w overlap</text>
+            <rect x="536" y="18" width="174" height="52" rx="4" fill="#ddf4ff" stroke="#0969da"></rect>
+            <text x="623" y="40" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#0550ae">FAISS IndexFlatIP</text>
+            <text x="623" y="56" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#0969da">cosine similarity</text>
 
-            <line x1="312" y1="45" x2="342" y2="45" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-rag)"></line>
+            <line x1="623" y1="70" x2="623" y2="92" stroke="#1f2328" stroke-width="1.3"></line>
+            <line x1="623" y1="92" x2="290" y2="92" stroke="#1f2328" stroke-width="1.3"></line>
+            <line x1="290" y1="92" x2="290" y2="106" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-r)"></line>
 
-            <rect x="344" y="18" width="160" height="54" rx="6" fill="#11161F" stroke="#323D52"></rect>
-            <text x="424" y="41" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#F1F5F9">L2-Norm Embeddings</text>
-            <text x="424" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#9BA7B8">all-MiniLM-L6-v2</text>
+            <rect x="10" y="108" width="150" height="46" rx="4" fill="#f6f8fa" stroke="#8c959f"></rect>
+            <text x="85" y="128" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1f2328">Query Embedding</text>
+            <text x="85" y="143" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#59636e">top_k = 3</text>
+            <line x1="160" y1="131" x2="200" y2="131" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-r)"></line>
 
-            <line x1="504" y1="45" x2="534" y2="45" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-rag)"></line>
+            <rect x="202" y="108" width="176" height="46" rx="4" fill="#ddf4ff" stroke="#0969da"></rect>
+            <text x="290" y="128" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#0550ae">Similarity Gate</text>
+            <text x="290" y="143" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#0969da">score &ge; 0.25 ?</text>
 
-            <rect x="536" y="18" width="174" height="54" rx="6" fill="#0E2432" stroke="#38BDF8" stroke-width="1.2"></rect>
-            <text x="623" y="41" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#7DD3FC">FAISS IndexFlatIP</text>
-            <text x="623" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#38BDF8">cosine similarity</text>
+            <line x1="378" y1="122" x2="430" y2="122" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-r)"></line>
+            <text x="404" y="117" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#1a7f37">yes</text>
+            <rect x="432" y="105" width="278" height="27" rx="4" fill="#dafbe1" stroke="#1a7f37"></rect>
+            <text x="571" y="122" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#116329">Grounded Prompt + [doc_id | chunk | score]</text>
 
-            <!-- Connector down -->
-            <line x1="623" y1="72" x2="623" y2="94" stroke="#38BDF8" stroke-width="1.5"></line>
-            <line x1="623" y1="94" x2="290" y2="94" stroke="#38BDF8" stroke-width="1.5"></line>
-            <line x1="290" y1="94" x2="290" y2="108" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-rag)"></line>
-
-            <!-- Row 2 -->
-            <rect x="10" y="110" width="150" height="48" rx="6" fill="#11161F" stroke="#323D52"></rect>
-            <text x="85" y="131" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#F1F5F9">Query Embedding</text>
-            <text x="85" y="147" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#9BA7B8">top_k = 3</text>
-
-            <line x1="160" y1="134" x2="200" y2="134" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-rag)"></line>
-
-            <rect x="202" y="110" width="176" height="48" rx="6" fill="#0E2432" stroke="#38BDF8" stroke-width="1.2"></rect>
-            <text x="290" y="131" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#7DD3FC">Similarity Gate</text>
-            <text x="290" y="147" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#38BDF8">score &ge; 0.25 ?</text>
-
-            <line x1="378" y1="124" x2="430" y2="124" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-rag)"></line>
-            <text x="404" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#34D399">yes</text>
-
-            <rect x="432" y="106" width="278" height="29" rx="5" fill="#0F2920" stroke="#34D399"></rect>
-            <text x="571" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="500" fill="#6EE7B7">Grounded Prompt + [doc_id | chunk | score]</text>
-
-            <line x1="378" y1="146" x2="430" y2="146" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-rag)"></line>
-            <text x="404" y="159" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#F87171">no</text>
-
-            <rect x="432" y="139" width="278" height="27" rx="5" fill="#2A1517" stroke="#F87171"></rect>
-            <text x="571" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="500" fill="#FCA5A5">INSUFFICIENT_CONTEXT (abstain)</text>
+            <line x1="378" y1="143" x2="430" y2="143" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-r)"></line>
+            <text x="404" y="156" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#cf222e">no</text>
+            <rect x="432" y="137" width="278" height="25" rx="4" fill="#ffebe9" stroke="#cf222e"></rect>
+            <text x="571" y="153" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#82071e">INSUFFICIENT_CONTEXT (abstain)</text>
           </svg>
         </div>
-        <p class="diagram-caption">Because embeddings are L2-normalized before indexing, inner product in <code>faiss.IndexFlatIP</code> equals exact cosine similarity.</p>
+        <p class="caption">With L2-normalized vectors, inner product in <code>faiss.IndexFlatIP</code> equals exact cosine similarity.</p>
       </section>
 
-      <section class="case-section" aria-labelledby="rag-impl">
-        <h2 id="rag-impl">Implementation Details</h2>
+      <section>
+        <h2>Implementation</h2>
         <ul>
-          <li><strong>Sliding-window chunking:</strong> <code>LocalRAGPipeline.chunk_text</code> splits documents into <code>350</code>-word segments with a <code>60</code>-word overlap (stride of <code>290</code> words), preserving entity and sentence context across boundaries while recording <code>(doc_id, chunk_index)</code>.</li>
-          <li><strong>Normalized dense index:</strong> Chunks are encoded with <code>SentenceTransformer("all-MiniLM-L6-v2")</code> using <code>normalize_embeddings=True</code>, cast to <code>float32</code>, and inserted into <code>faiss.IndexFlatIP</code>.</li>
-          <li><strong>Abstention &amp; grounding contract:</strong> <code>retrieve()</code> discards any hit below <code>min_score=0.25</code>. When zero passages qualify, <code>build_grounded_prompt()</code> returns <code>INSUFFICIENT_CONTEXT</code> instead of prompting an LLM to speculate.</li>
+          <li><code>LocalRAGPipeline.chunk_text</code> splits documents into <code>350</code>-word windows with <code>60</code>-word overlap (stride <code>290</code>) while tracking <code>(doc_id, chunk_index)</code>.</li>
+          <li>Chunks are encoded with <code>SentenceTransformer("all-MiniLM-L6-v2")</code> (<code>normalize_embeddings=True</code>) as <code>float32</code> into <code>faiss.IndexFlatIP</code>.</li>
+          <li><code>retrieve()</code> drops hits below <code>min_score=0.25</code>; if nothing survives, <code>build_grounded_prompt()</code> returns <code>INSUFFICIENT_CONTEXT</code>.</li>
         </ul>
 
-        <div class="code-block">
-          <div class="code-header">
-            <span>app.py &mdash; retrieval gate &amp; citation prompt</span>
-            <span>python</span>
-          </div>
+        <div class="code-wrap">
+          <div class="code-bar"><span>app.py</span><span>python</span></div>
           <pre><code><span class="tok-kw">def</span> <span class="tok-fn">retrieve</span>(self, query: <span class="tok-cls">str</span>, top_k: <span class="tok-cls">int</span> = <span class="tok-num">3</span>, min_score: <span class="tok-cls">float</span> = <span class="tok-num">0.25</span>):
     <span class="tok-kw">if</span> self.index <span class="tok-kw">is None or not</span> self.chunks:
         <span class="tok-kw">return</span> []
@@ -199,48 +134,32 @@
     blocks = [<span class="tok-str">f"[{c.doc_id} | chunk {c.chunk_index} | score={s:.3f}]\n{c.text}"</span> <span class="tok-kw">for</span> c, s <span class="tok-kw">in</span> retrieved]
     <span class="tok-kw">return</span> <span class="tok-str">"System: Answer strictly using the verified context below. Cite [doc_id | chunk].\n\nContext:\n"</span> + <span class="tok-str">"\n\n"</span>.join(blocks) + <span class="tok-str">f"\n\nQuestion: {query}\nGrounded Answer:"</span></code></pre>
         </div>
-      </section>
 
-      <section class="case-section" aria-labelledby="rag-verify">
-        <h2 id="rag-verify">Verification &amp; Scope Notes</h2>
-        <div class="callout">
-          <strong>Live Demo &amp; Scope:</strong> An interactive deployment is running on <a href="https://huggingface.co/spaces/Akash12740/rag-document-qa-demo" target="_blank" rel="noopener noreferrer">Hugging Face Spaces</a>. The standalone <code>app.py</code> script in GitHub uses a built-in two-document sample corpus (<code>llm_safety_guide.txt</code> and <code>mlops_deployment.txt</code>) for zero-setup CLI verification.
+        <div class="note">
+          <strong>Scope note:</strong> The interactive version runs on <a href="https://huggingface.co/spaces/Akash12740/rag-document-qa-demo" target="_blank" rel="noopener noreferrer">Hugging Face Spaces</a>. The standalone <code>app.py</code> file in GitHub ships with a small two-document sample corpus (<code>llm_safety_guide.txt</code> and <code>mlops_deployment.txt</code>).
         </div>
-        <ul>
-          <li>Uses deterministic exact inner-product search (<code>IndexFlatIP</code>), avoiding approximate-neighbor recall loss for small-to-medium document collections.</li>
-          <li>Separates retrieval gating from generation so downstream LLM backends can be swapped without losing the citation and abstention contract.</li>
-        </ul>
       </section>
 
-      <section class="case-section" aria-labelledby="rag-next">
-        <h2 id="rag-next">Trade-offs &amp; Production Next Steps</h2>
+      <section>
+        <h2>Next Steps for Production</h2>
         <ul>
-          <li><strong>Hybrid retrieval (BM25 + dense):</strong> Pure semantic embeddings can under-rank exact part numbers, error codes, or acronyms; Reciprocal Rank Fusion over BM25 + FAISS addresses that gap.</li>
-          <li><strong>Cross-encoder reranking &amp; threshold tuning:</strong> Replace the fixed <code>0.25</code> cutoff with a labeled in-domain vs. out-of-domain evaluation set measuring Precision@k, Recall@k, and false-abstention rate.</li>
-          <li><strong>Persistent index &amp; batch ingestion:</strong> Persist FAISS indexes plus chunk metadata to disk and add incremental document hashing to avoid re-embedding unchanged corpora.</li>
+          <li>Add hybrid BM25 + dense retrieval (Reciprocal Rank Fusion) for exact identifiers, numbers, and rare terms.</li>
+          <li>Calibrate the similarity threshold against a labeled in-domain vs. out-of-domain evaluation set instead of fixing it at <code>0.25</code>.</li>
+          <li>Persist FAISS indexes and chunk metadata on disk with content hashing for incremental ingestion.</li>
         </ul>
       </section>
     </div>
 
-    <nav class="prose-container case-pagination" aria-label="Case study pagination">
-      <a class="pager-link" href="../index.html#work">
-        <span class="pager-label">&larr; back_to</span>
-        <span class="pager-title">All Selected Projects</span>
-      </a>
-      <a class="pager-link next" href="./fake-news-detection.html">
-        <span class="pager-label">next_case_study &rarr;</span>
-        <span class="pager-title">[02] Fake News Detection Pipeline</span>
-      </a>
+    <nav class="pager" aria-label="Project navigation">
+      <a href="../index.html#projects">&larr; All projects</a>
+      <a href="./fake-news-detection.html">Next: Fake News Detection &rarr;</a>
     </nav>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>akash_saini &middot; aksainibits@gmail.com &middot; +91 9636100337</span>
-      <div class="footer-actions">
-        <button type="button" class="print-button" data-action="print">print_case_study()</button>
-        <a href="../assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">resume.pdf &#8599;</a>
-      </div>
+    <div class="wrap footer-row">
+      <span>Akash Saini &middot; <a href="mailto:aksainibits@gmail.com">aksainibits@gmail.com</a></span>
+      <button type="button" class="print-btn" data-print>Print page</button>
     </div>
   </footer>
 </body>

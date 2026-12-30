@@ -1,42 +1,27 @@
-# Akash Saini — AI/ML Engineer Portfolio
+# Akash Saini — Portfolio
 
-A focused, zero-dependency, multi-page static portfolio built for hiring managers and technical reviewers evaluating Akash Saini for full-time **AI/ML Engineer**, **Applied LLM Engineer**, and **Data Science** roles.
+Plain, fast, zero-dependency static portfolio and repository index for Akash Saini (AI/ML Engineer, M.Sc. Mathematics, BITS Pilani).
 
-- **Live Site:** https://aksainibits-ai.github.io/portfolio/
+- **Live site:** https://aksainibits-ai.github.io/portfolio/
 - **Repository:** https://github.com/aksainibits-ai/portfolio
 
-## Structure
+## Files
 
-```text
-.
-├── index.html                           # Overview, profile.yml card, case studies, experience, stack, contact
-├── 404.html                             # Minimal GitHub Pages 404 page
-├── projects/
-│   ├── rag-document-qa.html             # [01] RAG Document Q&A Assistant
-│   ├── fake-news-detection.html         # [02] Fake News Detection Pipeline
-│   ├── energy-forecasting.html          # [03] Energy Demand Time-Series Forecasting
-│   └── smarthelio-solar-ml.html         # [04] Solar Shadow & PV Anomaly Detection
-├── assets/
-│   ├── css/styles.css                   # Dark engineering theme + print stylesheet
-│   ├── js/main.js                       # Adaptive navbar popover + copy buttons + print trigger
-│   ├── img/akash-saini.{webp,jpg}       # Optimized portrait
-│   ├── img/og-preview.png               # 1200×630 Open Graph preview card
-│   └── resume-akash-saini.pdf           # Downloadable resume PDF
-├── .nojekyll                            # Disable Jekyll processing on GitHub Pages
-├── robots.txt
-└── sitemap.xml
-```
+- `index.html` — intro, selected projects, filterable public repository directory, experience, skills, contact
+- `projects/` — individual technical write-ups for RAG Document Q&A, Fake News Detection, Energy Forecasting, and SmartHelioDS
+- `data/repos.json` — structured list of repositories currently indexed (16 public repos across `Akash12740` and `aksainibits-ai`; excludes this `portfolio` repo itself and the `updategreen` fork)
+- `assets/css/styles.css` — flat stylesheet using system sans and monospace fonts (no external font CDNs, no build step)
+- `assets/js/main.js` — table filter/search, copy email button, print button
+- `assets/resume-akash-saini.pdf` — downloadable resume PDF
 
-All internal links and asset paths are relative (`./` and `../`), so this site deploys unchanged at any root domain or subpath (including copying into `Akash12740/portfolio` later).
-
-## Local Preview
+## Local preview
 
 ```bash
 python3 -m http.server 8000
 ```
 
-## Pre-Application Checklist
+## Notes before sharing with hiring managers
 
-- [ ] **Clean up `Akash12740/energy-demand-time-series-forecasting/forecast.py`:** Remove lines 1–14 (accidentally pasted markdown/PowerShell text) so the script parses cleanly when reviewers click through.
-- [ ] **Update `assets/resume-akash-saini.pdf`:** Add this portfolio URL next to LinkedIn/GitHub and include the **RAG Document Q&A Assistant** project + live Hugging Face Space link.
-- [ ] **Optional mirror to `Akash12740/portfolio`:** Copy these files to a repo under `Akash12740` and swap `https://aksainibits-ai.github.io/portfolio` → `https://akash12740.github.io/portfolio` in `index.html`, `projects/*.html`, `robots.txt`, and `sitemap.xml`.
+- Clean up lines 1–14 of `Akash12740/energy-demand-time-series-forecasting/forecast.py` (accidentally pasted markdown/PowerShell text).
+- Consider removing the `updategreen` fork on `Akash12740` (its description jokes about faking GitHub commit activity).
+- Update `assets/resume-akash-saini.pdf` with the portfolio URL and the RAG Document Q&A project link.
