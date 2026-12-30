@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Energy Demand Time-Series Forecasting — akash_saini</title>
+  <meta name="description" content="Methodology walkthrough: Comparative time-series forecasting framework over 15 years of monthly energy data using ADF stationarity testing and AR/MA/ARIMA/SARIMA benchmarking on AIC, RMSE, and MAPE.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Energy Demand Time-Series Forecasting — Akash Saini">
+  <meta property="og:description" content="ADF stationarity testing and 24-month out-of-sample benchmarking of AR, MA, ARIMA, and SARIMA architectures.">
+  <meta property="og:image" content="https://aksainibits-ai.github.io/portfolio/assets/img/og-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090C10' stroke='%2338BDF8' stroke-width='2'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%2338BDF8'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="../index.html">
+        <span class="logo-prompt" aria-hidden="true">&gt;_</span>
+        <span>akash_saini</span>
+        <span class="logo-role">// ai-ml</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <span>menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="../index.html#work" aria-current="page">projects</a></li>
+          <li><a href="../index.html#experience">experience</a></li>
+          <li><a href="../index.html#skills">stack</a></li>
+          <li><a href="../index.html#contact">contact</a></li>
+          <li><a class="nav-resume" href="../assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">resume.pdf &#8599;</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-hero">
+      <div class="prose-container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">&larr; overview</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#work">projects</a>
+          <span aria-hidden="true">/</span>
+          <span>energy-forecasting</span>
+        </nav>
+
+        <span class="eyebrow">// CASE_STUDY_03 &middot; TIME-SERIES MODELING</span>
+        <h1 class="case-title">Energy Demand Time-Series Forecasting</h1>
+        <p class="case-tldr">
+          A comparative statistical forecasting methodology for 15 years of monthly energy consumption data, pairing Augmented Dickey-Fuller stationarity testing with a 24-month out-of-sample benchmark across AR, MA, ARIMA, and SARIMA specifications.
+        </p>
+
+        <div class="case-actions">
+          <a class="btn btn-primary" href="https://github.com/Akash12740/energy-demand-time-series-forecasting" target="_blank" rel="noopener noreferrer">View Repository on GitHub &#8599;</a>
+        </div>
+
+        <dl class="meta-strip">
+          <div class="meta-cell">
+            <dt>Domain</dt>
+            <dd>Statistical Forecasting</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Core Stack</dt>
+            <dd>Python, statsmodels, scikit-learn, Pandas</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Holdout Window</dt>
+            <dd>24-month out-of-sample test</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Metrics</dt>
+            <dd>AIC, RMSE &amp; MAPE (%)</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="case-body prose-container">
+      <section class="case-section" aria-labelledby="ts-problem">
+        <h2 id="ts-problem">Problem &amp; Statistical Framing</h2>
+        <p>
+          Monthly state-level energy demand exhibits both long-term trend and strong 12-month seasonality. Fitting non-seasonal autoregressive models directly on a non-stationary series yields spurious fits and systematic forecast drift across summer/winter peaks.
+        </p>
+        <p>
+          The modeling workflow formalizes stationarity diagnostics before specification selection and evaluates every candidate strictly on a contiguous future holdout window rather than random splits, respecting temporal causality.
+        </p>
+      </section>
+
+      <section class="case-section" aria-labelledby="ts-arch">
+        <h2 id="ts-arch">Benchmarking Workflow</h2>
+        <div class="diagram-card">
+          <svg viewBox="0 0 720 120" role="img" aria-labelledby="ts-svg-title ts-svg-desc">
+            <title id="ts-svg-title">Energy Demand Forecasting Workflow</title>
+            <desc id="ts-svg-desc">15-year monthly energy series undergoes interpolation, ADF stationarity testing on raw and first-differenced series, temporal train/24-month holdout split, fitting of AR, MA, ARIMA, and SARIMA via SARIMAX, and ranking by RMSE, MAPE, and AIC.</desc>
+            <defs>
+              <marker id="arrow-ts" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"></path>
+              </marker>
+            </defs>
+
+            <rect x="8" y="30" width="128" height="58" rx="6" fill="#11161F" stroke="#323D52"></rect>
+            <text x="72" y="55" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#F1F5F9">15-Yr Monthly Data</text>
+            <text x="72" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#9BA7B8">MS freq &middot; interpolate</text>
+
+            <line x1="136" y1="59" x2="162" y2="59" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-ts)"></line>
+
+            <rect x="164" y="30" width="136" height="58" rx="6" fill="#0E2432" stroke="#38BDF8" stroke-width="1.2"></rect>
+            <text x="232" y="55" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#7DD3FC">ADF Test</text>
+            <text x="232" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#38BDF8">raw vs. 1st diff</text>
+
+            <line x1="300" y1="59" x2="326" y2="59" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-ts)"></line>
+
+            <rect x="328" y="30" width="124" height="58" rx="6" fill="#11161F" stroke="#323D52"></rect>
+            <text x="390" y="55" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#F1F5F9">Temporal Split</text>
+            <text x="390" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#9BA7B8">24-mo holdout</text>
+
+            <line x1="452" y1="59" x2="478" y2="59" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-ts)"></line>
+
+            <rect x="480" y="18" width="128" height="82" rx="6" fill="#11161F" stroke="#38BDF8" stroke-width="1.2"></rect>
+            <text x="544" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#7DD3FC">SARIMAX Suite</text>
+            <text x="544" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9BA7B8">AR(2,1,0)</text>
+            <text x="544" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9BA7B8">MA(0,1,2)</text>
+            <text x="544" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9BA7B8">ARIMA(2,1,2)</text>
+            <text x="544" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#38BDF8">SARIMA(1,1,1)(1,1,1,12)</text>
+
+            <line x1="608" y1="59" x2="630" y2="59" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-ts)"></line>
+
+            <rect x="632" y="30" width="80" height="58" rx="6" fill="#0F2920" stroke="#34D399"></rect>
+            <text x="672" y="55" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#6EE7B7">Compare</text>
+            <text x="672" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#34D399">AIC/RMSE/MAPE</text>
+          </svg>
+        </div>
+        <p class="diagram-caption">All four model families share the same <code>SARIMAX</code> interface to keep parameter estimation and forecast generation strictly comparable.</p>
+      </section>
+
+      <section class="case-section" aria-labelledby="ts-impl">
+        <h2 id="ts-impl">Model Specifications &amp; Core Logic</h2>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Model Family</th>
+                <th><code>(p,d,q)</code></th>
+                <th><code>(P,D,Q,s)</code></th>
+                <th>Role in Benchmark</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num"><code>AR(2,1,0)</code></td>
+                <td class="num">(2, 1, 0)</td>
+                <td class="num">(0, 0, 0, 0)</td>
+                <td>Autoregressive differenced baseline</td>
+              </tr>
+              <tr>
+                <td class="num"><code>MA(0,1,2)</code></td>
+                <td class="num">(0, 1, 2)</td>
+                <td class="num">(0, 0, 0, 0)</td>
+                <td>Moving-average shock baseline</td>
+              </tr>
+              <tr>
+                <td class="num"><code>ARIMA(2,1,2)</code></td>
+                <td class="num">(2, 1, 2)</td>
+                <td class="num">(0, 0, 0, 0)</td>
+                <td>Combined non-seasonal model</td>
+              </tr>
+              <tr>
+                <td class="num"><code>SARIMA(1,1,1)(1,1,1,12)</code></td>
+                <td class="num">(1, 1, 1)</td>
+                <td class="num">(1, 1, 1, 12)</td>
+                <td>Explicit annual seasonality model</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>forecast.py &mdash; out-of-sample SARIMAX evaluation function</span>
+            <span>python</span>
+          </div>
+          <pre><code><span class="tok-kw">def</span> <span class="tok-fn">evaluate_models</span>(series: pd.Series, test_months: <span class="tok-cls">int</span> = <span class="tok-num">24</span>) -&gt; pd.DataFrame:
+    train, test = series.iloc[:-test_months], series.iloc[-test_months:]
+    specs = {
+        <span class="tok-str">"AR(2,1,0)"</span>: {<span class="tok-str">"order"</span>: (<span class="tok-num">2</span>, <span class="tok-num">1</span>, <span class="tok-num">0</span>), <span class="tok-str">"seasonal_order"</span>: (<span class="tok-num">0</span>, <span class="tok-num">0</span>, <span class="tok-num">0</span>, <span class="tok-num">0</span>)},
+        <span class="tok-str">"MA(0,1,2)"</span>: {<span class="tok-str">"order"</span>: (<span class="tok-num">0</span>, <span class="tok-num">1</span>, <span class="tok-num">2</span>), <span class="tok-str">"seasonal_order"</span>: (<span class="tok-num">0</span>, <span class="tok-num">0</span>, <span class="tok-num">0</span>, <span class="tok-num">0</span>)},
+        <span class="tok-str">"ARIMA(2,1,2)"</span>: {<span class="tok-str">"order"</span>: (<span class="tok-num">2</span>, <span class="tok-num">1</span>, <span class="tok-num">2</span>), <span class="tok-str">"seasonal_order"</span>: (<span class="tok-num">0</span>, <span class="tok-num">0</span>, <span class="tok-num">0</span>, <span class="tok-num">0</span>)},
+        <span class="tok-str">"SARIMA(1,1,1)(1,1,1,12)"</span>: {<span class="tok-str">"order"</span>: (<span class="tok-num">1</span>, <span class="tok-num">1</span>, <span class="tok-num">1</span>), <span class="tok-str">"seasonal_order"</span>: (<span class="tok-num">1</span>, <span class="tok-num">1</span>, <span class="tok-num">1</span>, <span class="tok-num">12</span>)},
+    }
+    rows = []
+    <span class="tok-kw">for</span> name, cfg <span class="tok-kw">in</span> specs.items():
+        fitted = <span class="tok-cls">SARIMAX</span>(
+            train,
+            order=cfg[<span class="tok-str">"order"</span>],
+            seasonal_order=cfg[<span class="tok-str">"seasonal_order"</span>],
+            enforce_stationarity=<span class="tok-kw">False</span>,
+            enforce_invertibility=<span class="tok-kw">False</span>,
+        ).<span class="tok-fn">fit</span>(disp=<span class="tok-kw">False</span>)
+        preds = fitted.<span class="tok-fn">forecast</span>(steps=test_months)
+        rows.append({
+            <span class="tok-str">"Model"</span>: name,
+            <span class="tok-str">"AIC"</span>: <span class="tok-fn">round</span>(<span class="tok-cls">float</span>(fitted.aic), <span class="tok-num">2</span>),
+            <span class="tok-str">"RMSE"</span>: <span class="tok-fn">round</span>(<span class="tok-cls">float</span>(<span class="tok-fn">root_mean_squared_error</span>(test, preds)), <span class="tok-num">2</span>),
+            <span class="tok-str">"MAPE (%)"</span>: <span class="tok-fn">round</span>(<span class="tok-cls">float</span>(<span class="tok-fn">mean_absolute_percentage_error</span>(test, preds) * <span class="tok-num">100</span>), <span class="tok-num">2</span>),
+        })
+    <span class="tok-kw">return</span> pd.DataFrame(rows).sort_values(<span class="tok-str">"RMSE"</span>).reset_index(drop=<span class="tok-kw">True</span>)</code></pre>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="ts-notes">
+        <h2 id="ts-notes">Evaluation Design &amp; Scope</h2>
+        <div class="callout">
+          <strong>Methodology Walkthrough:</strong> This page documents the statistical modeling design (ADF stationarity checks, temporal holdout, and comparative AIC/RMSE/MAPE ranking). Because the original state-energy dataset and benchmark output tables are not committed to the public repository, no numeric error-reduction claim is presented here.
+        </div>
+        <ul>
+          <li><code>check_stationarity()</code> evaluates both the raw series and first-order differenced series using the Augmented Dickey-Fuller test (<code>p &lt; 0.05</code> criterion).</li>
+          <li>Ranking by out-of-sample RMSE alongside AIC penalizes unnecessary parameter complexity while exposing large peak-load forecast errors that MAPE alone can obscure.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" aria-labelledby="ts-next">
+        <h2 id="ts-next">Trade-offs &amp; Production Next Steps</h2>
+        <ul>
+          <li><strong>Rolling-origin backtesting:</strong> Replace a single 24-month holdout split with expanding-window cross-validation across multiple seasonal cycles to estimate metric variance.</li>
+          <li><strong>Exogenous drivers &amp; residual diagnostics:</strong> Incorporate cooling/heating degree-days and holiday indicators in <code>SARIMAX(..., exog=...)</code> and run Ljung-Box tests to verify white-noise residuals.</li>
+          <li><strong>Prediction intervals:</strong> Export 80% / 95% confidence bounds alongside point forecasts so capacity-planning teams can budget reserve margin.</li>
+        </ul>
+      </section>
+    </div>
+
+    <nav class="prose-container case-pagination" aria-label="Case study pagination">
+      <a class="pager-link" href="./fake-news-detection.html">
+        <span class="pager-label">&larr; prev_case_study</span>
+        <span class="pager-title">[02] Fake News Detection Pipeline</span>
+      </a>
+      <a class="pager-link next" href="./smarthelio-solar-ml.html">
+        <span class="pager-label">next_case_study &rarr;</span>
+        <span class="pager-title">[04] Solar Shadow &amp; PV Anomalies</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>akash_saini &middot; aksainibits@gmail.com &middot; +91 9636100337</span>
+      <div class="footer-actions">
+        <button type="button" class="print-button" data-action="print">print_case_study()</button>
+        <a href="../assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">resume.pdf &#8599;</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

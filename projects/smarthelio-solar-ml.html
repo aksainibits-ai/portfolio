@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar Shadow Modeling &amp; PV Anomaly Detection — akash_saini</title>
+  <meta name="description" content="Case study: Dual-part physics and ML challenge (SmartHelioDS) covering 3D tilted-roof chimney shadow vector math (pvlib vs pysolar) and 3-model unsupervised PV anomaly consensus.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Solar Shadow Modeling &amp; PV Anomaly Detection — Akash Saini">
+  <meta property="og:description" content="0.0004 m² cross-library agreement between pysolar and pvlib, and 31 unanimous anomaly points across Isolation Forest, LOF, and One-Class SVM.">
+  <meta property="og:image" content="https://aksainibits-ai.github.io/portfolio/assets/img/og-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090C10' stroke='%2338BDF8' stroke-width='2'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%2338BDF8'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="../index.html">
+        <span class="logo-prompt" aria-hidden="true">&gt;_</span>
+        <span>akash_saini</span>
+        <span class="logo-role">// ai-ml</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <span>menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="../index.html#work" aria-current="page">projects</a></li>
+          <li><a href="../index.html#experience">experience</a></li>
+          <li><a href="../index.html#skills">stack</a></li>
+          <li><a href="../index.html#contact">contact</a></li>
+          <li><a class="nav-resume" href="../assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">resume.pdf &#8599;</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-hero">
+      <div class="prose-container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">&larr; overview</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#work">projects</a>
+          <span aria-hidden="true">/</span>
+          <span>smarthelio-solar-ml</span>
+        </nav>
+
+        <span class="eyebrow">// CASE_STUDY_04 &middot; PHYSICS &amp; UNSUPERVISED ML</span>
+        <h1 class="case-title">Solar Shadow Modeling &amp; PV Anomaly Detection</h1>
+        <p class="case-tldr">
+          Two executed Jupyter notebook solutions combining 3D geometric ray-plane projection (cross-checked across <code>pysolar</code> and <code>pvlib</code>) with multi-model unsupervised anomaly detection on 1-minute photovoltaic power telemetry.
+        </p>
+
+        <div class="case-actions">
+          <a class="btn btn-primary" href="https://github.com/Akash12740/SmartHelioDS" target="_blank" rel="noopener noreferrer">View Notebooks &amp; Reports &#8599;</a>
+        </div>
+
+        <dl class="meta-strip">
+          <div class="meta-cell">
+            <dt>Domain</dt>
+            <dd>Solar Geometry &amp; Anomaly ML</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Core Stack</dt>
+            <dd>pvlib, pysolar, NumPy, scikit-learn</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Part 1 Check</dt>
+            <dd><code>0.0004 m&sup2;</code> library delta</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Part 2 Check</dt>
+            <dd><code>31</code> 3-model consensus points</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="case-body prose-container">
+      <section class="case-section" aria-labelledby="sh-overview">
+        <h2 id="sh-overview">Dual-Track Architecture</h2>
+        <div class="diagram-card">
+          <svg viewBox="0 0 720 176" role="img" aria-labelledby="sh-svg-title sh-svg-desc">
+            <title id="sh-svg-title">SmartHelioDS Dual-Track Solution Architecture</title>
+            <desc id="sh-svg-desc">Track 1 projects chimney corner vectors onto a 30-degree tilted roof plane using pysolar and pvlib sun positions, then computes convex hull shadow area. Track 2 engineers Delta_P and Ratio_P features from 1-minute PV telemetry and intersects Isolation Forest, LOF, and One-Class SVM anomaly flags.</desc>
+            <defs>
+              <marker id="arrow-sh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"></path>
+              </marker>
+            </defs>
+
+            <!-- Track 1 -->
+            <text x="12" y="20" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#38BDF8">TRACK_01 // PHYSICS-BASED SHADOW GEOMETRY</text>
+
+            <rect x="10" y="30" width="150" height="44" rx="6" fill="#11161F" stroke="#323D52"></rect>
+            <text x="85" y="49" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#F1F5F9">Solar Position</text>
+            <text x="85" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#9BA7B8">pysolar &amp; pvlib</text>
+
+            <line x1="160" y1="52" x2="188" y2="52" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-sh)"></line>
+
+            <rect x="190" y="30" width="170" height="44" rx="6" fill="#11161F" stroke="#323D52"></rect>
+            <text x="275" y="49" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#F1F5F9">3D Plane Projection</text>
+            <text x="275" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#9BA7B8">30&deg; SE roof &middot; 1 m chimney</text>
+
+            <line x1="360" y1="52" x2="388" y2="52" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-sh)"></line>
+
+            <rect x="390" y="30" width="144" height="44" rx="6" fill="#0E2432" stroke="#38BDF8" stroke-width="1.2"></rect>
+            <text x="462" y="49" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#7DD3FC">Convex Hull Area</text>
+            <text x="462" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#38BDF8">2D/3D footprint</text>
+
+            <line x1="534" y1="52" x2="562" y2="52" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-sh)"></line>
+
+            <rect x="564" y="30" width="146" height="44" rx="6" fill="#0F2920" stroke="#34D399"></rect>
+            <text x="637" y="49" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#6EE7B7">2022 Min Shadow</text>
+            <text x="637" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#34D399">1.2331 m&sup2; (Jun 14)</text>
+
+            <!-- Track 2 -->
+            <text x="12" y="106" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#38BDF8">TRACK_02 // UNSUPERVISED PV ANOMALY DETECTION</text>
+
+            <rect x="10" y="116" width="150" height="48" rx="6" fill="#11161F" stroke="#323D52"></rect>
+            <text x="85" y="137" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#F1F5F9">1-Min PV Telemetry</text>
+            <text x="85" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#9BA7B8">P_exp, P (1 month)</text>
+
+            <line x1="160" y1="140" x2="188" y2="140" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-sh)"></line>
+
+            <rect x="190" y="116" width="152" height="48" rx="6" fill="#11161F" stroke="#323D52"></rect>
+            <text x="266" y="137" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#F1F5F9">Feature Engineering</text>
+            <text x="266" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#9BA7B8">Delta_P, Ratio_P</text>
+
+            <line x1="342" y1="140" x2="370" y2="140" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-sh)"></line>
+
+            <rect x="372" y="112" width="162" height="56" rx="6" fill="#0E2432" stroke="#38BDF8" stroke-width="1.2"></rect>
+            <text x="453" y="129" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#7DD3FC">3 Unsupervised Models</text>
+            <text x="453" y="143" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9BA7B8">IsoForest (145) &middot; LOF (145)</text>
+            <text x="453" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9BA7B8">One-Class SVM (170)</text>
+
+            <line x1="534" y1="140" x2="562" y2="140" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-sh)"></line>
+
+            <rect x="564" y="116" width="146" height="48" rx="6" fill="#0F2920" stroke="#34D399"></rect>
+            <text x="637" y="137" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#6EE7B7">Consensus Set</text>
+            <text x="637" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#34D399">31 unanimous points</text>
+          </svg>
+        </div>
+        <p class="diagram-caption">All numbers reproduced directly from executed cell outputs in <code>chimney_shadow_calcproblem1.ipynb</code> and <code>pv_anomaly_detectionproblem2.ipynb</code>.</p>
+      </section>
+
+      <section class="case-section" aria-labelledby="sh-p1">
+        <h2 id="sh-p1">Part 1: Chimney Shadow Area on a Tilted Roof</h2>
+        <p>
+          Modeled a 1 m tall chimney casting shadows onto a 30&deg; Southeast-facing bungalow roof in Chaukori, Uttarakhand (<code>29.8375&deg; N, 80.0316&deg; E</code>). Sun-direction unit vectors were intersected with the tilted roof plane to project all chimney corners, and a convex hull calculated the enclosed shadow area for any timestamp across 2022.
+        </p>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Check</th>
+                <th>Timestamp (IST)</th>
+                <th>Computed Area</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>pysolar</code> vector model</td>
+                <td class="num">2022-10-08 11:00</td>
+                <td class="num">2.0038 m&sup2;</td>
+                <td>Cross-library verification</td>
+              </tr>
+              <tr>
+                <td><code>pvlib</code> vector model</td>
+                <td class="num">2022-10-08 11:00</td>
+                <td class="num">2.0042 m&sup2;</td>
+                <td><code>0.0004 m&sup2;</code> agreement delta</td>
+              </tr>
+              <tr>
+                <td>Full-year 2022 minimum</td>
+                <td class="num">2022-06-14 12:00</td>
+                <td class="num">1.2331 m&sup2;</td>
+                <td>Near solar noon / summer solstice</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="sh-p2">
+        <h2 id="sh-p2">Part 2: PV System Anomaly Detection</h2>
+        <p>
+          Without labeled fault records, single unsupervised detectors disagree on borderline cloud transients vs. inverter dropouts. Comparing three distinct families &mdash; tree isolation, local density, and boundary support vectors &mdash; isolates persistent high-deviation faults.
+        </p>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Detector</th>
+                <th>Flagged Points</th>
+                <th>Core Assumption</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Isolation Forest</td>
+                <td class="num">145</td>
+                <td>Global isolation path length</td>
+              </tr>
+              <tr>
+                <td>Local Outlier Factor (LOF)</td>
+                <td class="num">145</td>
+                <td>Local neighborhood density</td>
+              </tr>
+              <tr>
+                <td>One-Class SVM</td>
+                <td class="num">170</td>
+                <td>Support-vector envelope boundary</td>
+              </tr>
+              <tr>
+                <td><strong>3-Model Unanimous Agreement</strong></td>
+                <td class="num"><strong>31</strong></td>
+                <td>High-confidence consensus fault set</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Sample Severe Inverter-Dropout Events (Isolation Forest)</h3>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Datetime</th>
+                <th><code>P_exp</code></th>
+                <th>Actual <code>P</code></th>
+                <th><code>Delta_P</code></th>
+                <th><code>Ratio_P</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">2023-10-04 10:20:00</td>
+                <td class="num">1524.77</td>
+                <td class="num">0.00</td>
+                <td class="num">1524.77</td>
+                <td class="num">0.0000</td>
+              </tr>
+              <tr>
+                <td class="num">2023-10-06 14:25:00</td>
+                <td class="num">1500.14</td>
+                <td class="num">0.00</td>
+                <td class="num">1500.14</td>
+                <td class="num">0.0000</td>
+              </tr>
+              <tr>
+                <td class="num">2023-10-06 10:09:00</td>
+                <td class="num">1496.03</td>
+                <td class="num">0.00</td>
+                <td class="num">1496.03</td>
+                <td class="num">0.0000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="sh-next">
+        <h2 id="sh-next">Trade-offs &amp; Production Next Steps</h2>
+        <ul>
+          <li><strong>Majority-vote vs. unanimous alerting:</strong> Require 3/3 agreement for critical pager alerts (low false positives) and 2/3 agreement for maintenance digest queues.</li>
+          <li><strong>Shadow-aware expected power:</strong> Feed Part 1's geometric shadow fraction directly into Part 2's <code>P_exp</code> model to prevent recurring structural shade from registering as hardware faults.</li>
+          <li><strong>Horizon checks:</strong> Add irradiance-gated filtering and temporal persistence (e.g., &ge; 5 consecutive minutes) to suppress passing-cloud noise.</li>
+        </ul>
+      </section>
+    </div>
+
+    <nav class="prose-container case-pagination" aria-label="Case study pagination">
+      <a class="pager-link" href="./energy-forecasting.html">
+        <span class="pager-label">&larr; prev_case_study</span>
+        <span class="pager-title">[03] Energy Demand Forecasting</span>
+      </a>
+      <a class="pager-link next" href="../index.html#experience">
+        <span class="pager-label">continue_reading &rarr;</span>
+        <span class="pager-title">Experience &amp; Education</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>akash_saini &middot; aksainibits@gmail.com &middot; +91 9636100337</span>
+      <div class="footer-actions">
+        <button type="button" class="print-button" data-action="print">print_case_study()</button>
+        <a href="../assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">resume.pdf &#8599;</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

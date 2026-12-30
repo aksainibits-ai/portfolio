@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update base URL after publishing to your chosen repository / domain
+Sitemap: https://aksainibits-ai.github.io/portfolio/sitemap.xml
