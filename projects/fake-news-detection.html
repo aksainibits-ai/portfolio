@@ -3,98 +3,130 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var s=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=s==="light"||s==="dark"?s:"light dark"}catch(e){}</script>
   <title>Fake News Detection Pipeline — Akash Saini</title>
-  <meta name="description" content="Notes on an NLP misinformation classification pipeline using NLTK lemmatization, sublinear TF-IDF (1,2)-grams, and 5-fold GridSearchCV.">
+  <meta name="description" content="NLP text classification pipeline with NLTK cleaning, TF-IDF (1,2)-grams, 5-fold GridSearchCV, and an interactive token-preprocessing inspector.">
   <meta property="og:title" content="Fake News Detection Pipeline — Akash Saini">
   <meta property="og:image" content="https://aksainibits-ai.github.io/portfolio/assets/img/og-preview.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EAS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/styles.css">
   <script src="../assets/js/main.js" defer></script>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231f2328'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='14' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EAS%3C/text%3E%3C/svg%3E">
+  <script src="../assets/js/demos.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../index.html">Akash Saini</a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="../index.html#projects" aria-current="page">Projects</a>
-        <a href="../index.html#repositories">Repositories</a>
-        <a href="../index.html#experience">Experience</a>
-        <a href="../assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
-      </nav>
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-monogram" aria-hidden="true">AS</span><span>Akash Saini</span></a>
+      <div class="header-right">
+        <nav aria-label="Primary">
+          <ul id="primary-nav" class="nav-links">
+            <li><a href="../index.html#work" aria-current="page">Work</a></li>
+            <li><a href="../index.html#repositories">Repositories</a></li>
+            <li><a href="../index.html#experience">Experience</a></li>
+            <li><a href="../index.html#skills">Skills</a></li>
+            <li><a class="nav-resume" href="../assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" data-menu-toggle aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="main" class="article-wrap">
-    <div class="article-head">
-      <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#projects">Projects</a> / Fake News Detection</div>
-      <h1>Fake News Detection Pipeline</h1>
-      <p>Binary text classification pipeline wrapping NLTK normalization, sublinear (1,2)-gram TF-IDF, and 5-fold stratified hyperparameter tuning across three linear and probabilistic estimators.</p>
-      <div class="article-links">
-        <a href="https://github.com/Akash12740/fake-news-detection-nlp" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+  <main id="main">
+    <section class="case-hero">
+      <div class="prose-container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>/</span><a href="../index.html#work">Work</a><span>/</span><span>Fake News Detection</span>
+        </nav>
+        <h1>Fake News Detection Pipeline</h1>
+        <p class="case-tldr">
+          A leak-free binary text classification pipeline pairing NLTK normalization and sublinear (1,2)-gram TF-IDF inside scikit-learn <code>Pipeline</code> objects, tuned with 5-fold stratified <code>GridSearchCV</code> across three model families.
+        </p>
+        <div class="case-actions">
+          <a class="btn btn-primary" href="https://github.com/Akash12740/fake-news-detection-nlp" target="_blank" rel="noopener noreferrer">Source on GitHub &#8599;</a>
+        </div>
+        <dl class="meta-grid">
+          <div><dt>Domain</dt><dd>Binary Text Classification</dd></div>
+          <div><dt>Core Stack</dt><dd>Python, NLTK, scikit-learn, joblib</dd></div>
+          <div><dt>Reported Accuracy</dt><dd>95% (held-out split)</dd></div>
+          <div><dt>Validation</dt><dd>5-fold CV, stratified 80/20</dd></div>
+        </dl>
       </div>
-      <dl class="kv-strip">
-        <div><dt>Domain</dt><dd>Text Classification</dd></div>
-        <div><dt>Stack</dt><dd>Python, NLTK, scikit-learn, joblib</dd></div>
-        <div><dt>Accuracy</dt><dd>95% (reported)</dd></div>
-        <div><dt>Validation</dt><dd>5-fold CV, 80/20 split</dd></div>
-      </dl>
-    </div>
+    </section>
 
-    <div class="article-body">
-      <section>
-        <h2>Approach</h2>
-        <p>News articles contain URLs, HTML tags, punctuation, and inflected terms that bloat sparse bag-of-words features. Fitting a vectorizer outside cross-validation also leaks validation vocabulary and IDF statistics into model selection.</p>
-        <p>Putting <code>TfidfVectorizer</code> and each classifier inside the same scikit-learn <code>Pipeline</code> passed to <code>GridSearchCV</code> keeps every fold leak-free while comparing three distinct baselines fairly.</p>
-      </section>
+    <div class="prose-container">
+      <section class="case-section">
+        <h2>Interactive Text Preprocessor Inspector</h2>
+        <p>Step through the exact cleaning stages implemented in <code>TextPreprocessor.clean()</code> inside <code>train.py</code> on any sample or custom headline.</p>
 
-      <section>
-        <h2>Pipeline</h2>
-        <div class="diagram">
-          <svg viewBox="0 0 720 116" role="img" aria-labelledby="fn-t fn-d">
-            <title id="fn-t">Fake News Detection NLP pipeline</title>
-            <desc id="fn-d">Raw articles pass through NLTK cleaning and lemmatization, TF-IDF (1,2)-gram vectorization, 5-fold GridSearchCV across MultinomialNB, LogisticRegression, and PassiveAggressiveClassifier, and joblib serialization.</desc>
-            <defs>
-              <marker id="arr-f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2328"></path>
-              </marker>
-            </defs>
-            <rect x="8" y="28" width="118" height="56" rx="4" fill="#f6f8fa" stroke="#8c959f"></rect>
-            <text x="67" y="52" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#1f2328">Raw Articles</text>
-            <text x="67" y="68" text-anchor="middle" font-family="monospace" font-size="9" fill="#59636e">title + text</text>
-            <line x1="126" y1="56" x2="152" y2="56" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-f)"></line>
-
-            <rect x="154" y="28" width="132" height="56" rx="4" fill="#f6f8fa" stroke="#8c959f"></rect>
-            <text x="220" y="52" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#1f2328">NLTK Cleanup</text>
-            <text x="220" y="68" text-anchor="middle" font-family="monospace" font-size="9" fill="#59636e">URL/HTML + lemma</text>
-            <line x1="286" y1="56" x2="312" y2="56" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-f)"></line>
-
-            <rect x="314" y="28" width="136" height="56" rx="4" fill="#ddf4ff" stroke="#0969da"></rect>
-            <text x="382" y="52" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#0550ae">TF-IDF (1,2)-gram</text>
-            <text x="382" y="68" text-anchor="middle" font-family="monospace" font-size="9" fill="#0969da">15k cap, sublinear</text>
-            <line x1="450" y1="56" x2="476" y2="56" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-f)"></line>
-
-            <rect x="478" y="18" width="128" height="76" rx="4" fill="#f6f8fa" stroke="#0969da"></rect>
-            <text x="542" y="39" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#0550ae">5-Fold GridSearch</text>
-            <text x="542" y="56" text-anchor="middle" font-family="monospace" font-size="8.6" fill="#59636e">MultinomialNB</text>
-            <text x="542" y="69" text-anchor="middle" font-family="monospace" font-size="8.6" fill="#59636e">LogisticRegression</text>
-            <text x="542" y="82" text-anchor="middle" font-family="monospace" font-size="8.6" fill="#59636e">PassiveAggressive</text>
-            <line x1="606" y1="56" x2="630" y2="56" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-f)"></line>
-
-            <rect x="632" y="28" width="80" height="56" rx="4" fill="#dafbe1" stroke="#1a7f37"></rect>
-            <text x="672" y="52" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#116329">Artifact</text>
-            <text x="672" y="68" text-anchor="middle" font-family="monospace" font-size="9" fill="#1a7f37">.joblib</text>
-          </svg>
+        <div class="lab-panel" data-demo="nlp">
+          <div class="lab-head">
+            <span class="lab-title">Live Cleaning Trace</span>
+            <span class="lab-note">Browser JS mirrors train.py regex/stopword stages (simplified suffix step for WordNet)</span>
+          </div>
+          <div class="lab-presets">
+            <button type="button" class="preset-btn" data-nlp-preset="<b>BREAKING!</b> Miracle overnight pill melts 50 pounds — visit https://spam.example/win NOW!!">Clickbait headline</button>
+            <button type="button" class="preset-btn" data-nlp-preset="Central bank announces quarterly interest rate decision after 2026 policy review. <p>Details at www.example.org</p>">News headline</button>
+          </div>
+          <div class="lab-input-row">
+            <input id="nlp-input" class="lab-input" type="text" value="<b>BREAKING!</b> Miracle overnight pill melts 50 pounds — visit https://spam.example/win NOW!!" aria-label="Sample headline to clean">
+          </div>
+          <div id="nlp-stages" class="nlp-stages"></div>
         </div>
       </section>
 
-      <section>
-        <h2>Implementation</h2>
-        <div class="table-wrap">
+      <section class="case-section">
+        <h2>Pipeline &amp; Model Sweep</h2>
+        <div class="diagram-box">
+          <svg viewBox="0 0 720 116" role="img" aria-labelledby="fn-t fn-d">
+            <title id="fn-t">Fake News Detection NLP Pipeline</title>
+            <desc id="fn-d">Raw articles pass through NLTK cleanup, TF-IDF (1,2)-grams, 5-fold GridSearchCV over MultinomialNB, LogisticRegression, and PassiveAggressiveClassifier, and joblib serialization.</desc>
+            <defs>
+              <marker id="arr-fn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"></path></marker>
+            </defs>
+            <rect x="8" y="28" width="118" height="56" rx="6" fill="var(--surface-2)" stroke="var(--border-strong)"></rect>
+            <text x="67" y="52" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--ink)">Raw Articles</text>
+            <text x="67" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-muted)">title + text</text>
+            <line x1="126" y1="56" x2="152" y2="56" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arr-fn)"></line>
+
+            <rect x="154" y="28" width="132" height="56" rx="6" fill="var(--surface-2)" stroke="var(--border-strong)"></rect>
+            <text x="220" y="52" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--ink)">NLTK Cleanup</text>
+            <text x="220" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-muted)">URL/HTML + lemma</text>
+            <line x1="286" y1="56" x2="312" y2="56" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arr-fn)"></line>
+
+            <rect x="314" y="28" width="136" height="56" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"></rect>
+            <text x="382" y="52" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--accent)">TF-IDF (1,2)-gram</text>
+            <text x="382" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--accent)">15k cap, sublinear</text>
+            <line x1="450" y1="56" x2="476" y2="56" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arr-fn)"></line>
+
+            <rect x="478" y="18" width="128" height="76" rx="6" fill="var(--surface-2)" stroke="var(--accent)"></rect>
+            <text x="542" y="39" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--accent)">5-Fold GridSearch</text>
+            <text x="542" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" fill="var(--ink-muted)">MultinomialNB</text>
+            <text x="542" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" fill="var(--ink-muted)">LogisticRegression</text>
+            <text x="542" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" fill="var(--ink-muted)">PassiveAggressive</text>
+            <line x1="606" y1="56" x2="630" y2="56" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arr-fn)"></line>
+
+            <rect x="632" y="28" width="80" height="56" rx="6" fill="var(--ok-soft)" stroke="var(--ok)"></rect>
+            <text x="672" y="52" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--ok)">Artifact</text>
+            <text x="672" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ok)">.joblib</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap" style="margin-top:1rem;">
           <table class="data-table">
-            <thead>
-              <tr><th>Estimator</th><th>Grid</th><th>Notes</th></tr>
-            </thead>
+            <thead><tr><th>Estimator</th><th>Hyperparameter Grid</th><th>Notes</th></tr></thead>
             <tbody>
               <tr><td><code>MultinomialNB</code></td><td class="num"><code>alpha: [0.1, 0.5, 1.0]</code></td><td>Fast probabilistic baseline</td></tr>
               <tr><td><code>LogisticRegression</code></td><td class="num"><code>C: [0.5, 1.0, 5.0]</code></td><td><code>max_iter=1000</code>, L2-regularized</td></tr>
@@ -103,8 +135,8 @@
           </table>
         </div>
 
-        <div class="code-wrap">
-          <div class="code-bar"><span>train.py</span><span>python</span></div>
+        <div class="code-block">
+          <div class="code-head"><span>train.py</span><span>python</span></div>
           <pre><code>pipe = <span class="tok-cls">Pipeline</span>([
     (<span class="tok-str">"tfidf"</span>, <span class="tok-cls">TfidfVectorizer</span>(ngram_range=(<span class="tok-num">1</span>, <span class="tok-num">2</span>), max_features=<span class="tok-num">15000</span>, sublinear_tf=<span class="tok-kw">True</span>)),
     (<span class="tok-str">"clf"</span>, estimator),
@@ -115,31 +147,22 @@ preds = search.<span class="tok-fn">predict</span>(X_test)
 <span class="tok-fn">print</span>(<span class="tok-fn">classification_report</span>(y_test, preds, target_names=[<span class="tok-str">"Real"</span>, <span class="tok-str">"Fake"</span>]))</code></pre>
         </div>
 
-        <div class="note">
-          <strong>Verification note:</strong> The repo README and resume report <strong>95% accuracy</strong> on held-out news test data. When run without <code>--data</code>, <code>train.py</code> uses a small built-in sample corpus so the full training and <code>joblib</code> export path can be verified without downloading a dataset.
+        <div class="callout">
+          <strong>Verification Note:</strong> The repository README and resume report <strong>95% accuracy</strong> on held-out news test data. Without <code>--data</code>, <code>train.py</code> runs on a small built-in fallback corpus to verify training and <code>joblib</code> export end-to-end.
         </div>
-      </section>
-
-      <section>
-        <h2>Next Steps</h2>
-        <ul>
-          <li>Test across separate publishers and time windows to measure out-of-distribution generalization.</li>
-          <li>Track macro-F1 / PR-AUC alongside accuracy and calibrate output scores before setting threshold rules.</li>
-          <li>Compare the linear baseline against a fine-tuned compact transformer (e.g., DistilBERT) on accuracy vs. inference cost.</li>
-        </ul>
       </section>
     </div>
 
-    <nav class="pager" aria-label="Project navigation">
-      <a href="./rag-document-qa.html">&larr; Previous: RAG Document Q&amp;A</a>
-      <a href="./energy-forecasting.html">Next: Energy Forecasting &rarr;</a>
+    <nav class="prose-container pager" aria-label="Case study navigation">
+      <a class="pager-link" href="./ashu-legal-platform.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Bilingual Legal AI Platform</span></a>
+      <a class="pager-link next" href="./energy-forecasting.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Energy Demand Forecasting</span></a>
     </nav>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-row">
-      <span>Akash Saini &middot; <a href="mailto:aksainibits@gmail.com">aksainibits@gmail.com</a></span>
-      <button type="button" class="print-btn" data-print>Print page</button>
+    <div class="container footer-inner">
+      <span>Akash Saini &middot; aksainibits@gmail.com</span>
+      <button type="button" class="text-btn" data-print>Print case study</button>
     </div>
   </footer>
 </body>

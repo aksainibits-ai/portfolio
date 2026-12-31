@@ -3,396 +3,628 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Akash Saini — AI/ML Engineer</title>
-  <meta name="description" content="Akash Saini — AI/ML Engineer and BITS Pilani M.Sc. Mathematics graduate. RAG systems, NLP classification, statistical forecasting, and full GitHub repository index.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var s=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=s==="light"||s==="dark"?s:"light dark"}catch(e){}</script>
+  <title>Akash Saini — AI/ML &amp; Full-Stack Engineer</title>
+  <meta name="description" content="Akash Saini — AI/ML and full-stack engineer (M.Sc. Mathematics, BITS Pilani). RAG systems, NLP classification, statistical forecasting, Next.js/Supabase apps, and interactive demos.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Akash Saini — AI/ML Engineer">
-  <meta property="og:description" content="Projects, write-ups, experience, and public GitHub repositories of Akash Saini (BITS Pilani M.Sc. Mathematics).">
+  <meta property="og:title" content="Akash Saini — AI/ML &amp; Full-Stack Engineer">
+  <meta property="og:description" content="Applied LLM/RAG systems, statistical ML, Next.js/Supabase production apps, interactive browser labs, and GitHub repository explorer.">
   <meta property="og:image" content="https://aksainibits-ai.github.io/portfolio/assets/img/og-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231f2328'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='14' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EAS%3C/text%3E%3C/svg%3E">
+  <meta name="twitter:title" content="Akash Saini — AI/ML &amp; Full-Stack Engineer">
+  <meta name="twitter:image" content="https://aksainibits-ai.github.io/portfolio/assets/img/og-preview.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EAS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/styles.css">
   <script src="./assets/js/main.js" defer></script>
+  <script src="./assets/js/repos.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="./index.html" aria-current="page">Akash Saini</a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#projects">Projects</a>
-        <a href="#repositories">Repositories</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="./assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
-      </nav>
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-current="page">
+        <span class="brand-monogram" aria-hidden="true">AS</span>
+        <span>Akash Saini</span>
+      </a>
+
+      <div class="header-right">
+        <nav aria-label="Primary">
+          <ul id="primary-nav" class="nav-links">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#repositories">Repositories</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a class="nav-resume" href="./assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" data-menu-toggle aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="main" class="wrap">
-    <div class="intro">
-      <div>
-        <h1>Akash Saini</h1>
-        <p class="subtitle">AI/ML Engineer &middot; M.Sc. Mathematics, BITS Pilani &middot; Delhi, India</p>
-        <p class="intro-bio">
-          I build retrieval systems, text classification pipelines, and statistical forecasting models in Python.
-          Previously worked on Gemini instruction fine-tuning and LLM evaluation at Innodata, backend APIs and upload security at PCHF, and speech data pipelines at Swecha. Currently facilitating AI foundation courses at BITS Pilani WILP.
-        </p>
-        <div class="intro-links">
-          <a class="primary" href="./assets/resume-akash-saini.pdf" download="Akash_Saini_Resume.pdf">Download Resume (PDF)</a>
-          <a href="https://github.com/Akash12740" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/akash-saini-83a42a1b1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://huggingface.co/spaces/Akash12740/rag-document-qa-demo" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-          <a href="mailto:aksainibits@gmail.com">aksainibits@gmail.com</a>
-          <button type="button" class="copy-inline" data-copy="aksainibits@gmail.com" aria-label="Copy email address">Copy email</button>
-          <span class="copy-status" role="status"></span>
-          <a href="tel:+919636100337">+91 9636100337</a>
-        </div>
-      </div>
-
-      <picture>
-        <source srcset="./assets/img/akash-saini.webp" type="image/webp">
-        <img
-          class="avatar"
-          src="./assets/img/akash-saini.jpg"
-          alt="Akash Saini"
-          width="118"
-          height="140"
-          fetchpriority="high"
-        >
-      </picture>
-    </div>
-
-    <section id="projects" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Selected Projects</h2>
-      <ul class="project-list">
-        <li class="project-row">
-          <div class="project-row-head">
-            <h3><a href="./projects/rag-document-qa.html">RAG Document Q&amp;A Assistant</a></h3>
-            <span class="project-row-links">
-              <a href="./projects/rag-document-qa.html">Write-up</a>
-              <a href="https://huggingface.co/spaces/Akash12740/rag-document-qa-demo" target="_blank" rel="noopener noreferrer">Live demo</a>
-              <a href="https://github.com/Akash12740/rag-document-qa-assistant" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </span>
-          </div>
-          <p>Retrieval-Augmented Generation pipeline using L2-normalized Sentence-Transformers embeddings, FAISS inner-product search, a 0.25 cosine similarity threshold gate, and citation-required prompts with explicit abstention when context is missing.</p>
-          <div class="meta">Python, FAISS, all-MiniLM-L6-v2, NumPy</div>
-        </li>
-
-        <li class="project-row">
-          <div class="project-row-head">
-            <h3><a href="./projects/fake-news-detection.html">Fake News Detection Pipeline</a></h3>
-            <span class="project-row-links">
-              <a href="./projects/fake-news-detection.html">Write-up</a>
-              <a href="https://github.com/Akash12740/fake-news-detection-nlp" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </span>
-          </div>
-          <p>End-to-end binary text classifier combining NLTK preprocessing and lemmatization with sublinear (1,2)-gram TF-IDF inside a leak-free scikit-learn Pipeline, tuned with 5-fold stratified GridSearchCV across MultinomialNB, LogisticRegression, and PassiveAggressiveClassifier. 95% accuracy reported on held-out test split.</p>
-          <div class="meta">Python, NLTK, TF-IDF, scikit-learn, joblib</div>
-        </li>
-
-        <li class="project-row">
-          <div class="project-row-head">
-            <h3><a href="./projects/energy-forecasting.html">Energy Demand Time-Series Forecasting</a></h3>
-            <span class="project-row-links">
-              <a href="./projects/energy-forecasting.html">Write-up</a>
-              <a href="https://github.com/Akash12740/energy-demand-time-series-forecasting" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </span>
-          </div>
-          <p>Comparative forecasting methodology for 15 years of monthly energy data: Augmented Dickey-Fuller stationarity testing on raw and first-differenced series, followed by a 24-month out-of-sample benchmark across AR, MA, ARIMA, and SARIMA using AIC, RMSE, and MAPE.</p>
-          <div class="meta">Python, statsmodels, SARIMAX, Pandas</div>
-        </li>
-
-        <li class="project-row">
-          <div class="project-row-head">
-            <h3><a href="./projects/smarthelio-solar-ml.html">Solar Shadow Modeling &amp; PV Anomaly Detection</a></h3>
-            <span class="project-row-links">
-              <a href="./projects/smarthelio-solar-ml.html">Write-up</a>
-              <a href="https://github.com/Akash12740/SmartHelioDS" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </span>
-          </div>
-          <p>Two executed notebooks for the SmartHelio Data Science challenge: 3D tilted-roof chimney shadow projection (pysolar 2.0038 m&sup2; vs. pvlib 2.0042 m&sup2;; 2022 minimum 1.2331 m&sup2;), plus unsupervised anomaly detection across 1-minute PV power data yielding 31 unanimous points across Isolation Forest, LOF, and One-Class SVM.</p>
-          <div class="meta">Python, pvlib, pysolar, scikit-learn, Jupyter</div>
-        </li>
-      </ul>
-    </section>
-
-    <section id="repositories" aria-labelledby="repos-heading">
-      <h2 id="repos-heading">All Public Repositories</h2>
-      <p class="section-desc">
-        Directory of every public repository currently accessible on <a href="https://github.com/Akash12740" target="_blank" rel="noopener noreferrer">github.com/Akash12740</a> and <a href="https://github.com/aksainibits-ai" target="_blank" rel="noopener noreferrer">github.com/aksainibits-ai</a> (source data: <code>data/repos.json</code>).
-      </p>
-
-      <div class="repo-controls">
-        <input id="repo-search" class="repo-search" type="search" placeholder="Filter by name, language, or note..." aria-label="Filter repositories">
-        <div class="filter-group" role="group" aria-label="Repository type">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="filter-btn" data-filter="Original" aria-pressed="false">Original</button>
-          <button type="button" class="filter-btn" data-filter="Fork" aria-pressed="false">Forks</button>
-        </div>
-        <span id="repo-count" class="repo-count">16 / 16 repos</span>
-      </div>
-
-      <div class="table-wrap">
-        <table class="repo-table">
-          <thead>
-            <tr>
-              <th>Repository</th>
-              <th>Type</th>
-              <th>Language</th>
-              <th>Updated</th>
-              <th>Notes</th>
-            </tr>
-          </thead>
-          <tbody id="repo-tbody">
-            <tr data-type="Original" data-search="rag-document-qa-assistant akash12740 python faiss rag citation">
-              <td class="repo-name">
-                <a href="https://github.com/Akash12740/rag-document-qa-assistant" target="_blank" rel="noopener noreferrer">rag-document-qa-assistant</a>
-                <span class="repo-sublinks"><a href="./projects/rag-document-qa.html">Write-up</a> &middot; <a href="https://huggingface.co/spaces/Akash12740/rag-document-qa-demo" target="_blank" rel="noopener noreferrer">Live demo</a></span>
-              </td>
-              <td class="repo-type">Original</td>
-              <td class="repo-lang">Python</td>
-              <td class="repo-date">2026-11-13</td>
-              <td class="repo-note">FAISS vector search RAG pipeline with cosine similarity gating (0.25) and citation-grounded prompts.</td>
-            </tr>
-            <tr data-type="Original" data-search="fake-news-detection-nlp akash12740 python nltk tfidf gridsearchcv">
-              <td class="repo-name">
-                <a href="https://github.com/Akash12740/fake-news-detection-nlp" target="_blank" rel="noopener noreferrer">fake-news-detection-nlp</a>
-                <span class="repo-sublinks"><a href="./projects/fake-news-detection.html">Write-up</a></span>
-              </td>
-              <td class="repo-type">Original</td>
-              <td class="repo-lang">Python</td>
-              <td class="repo-date">2026-11-13</td>
-              <td class="repo-note">NLTK preprocessing, sublinear (1,2)-gram TF-IDF, and 5-fold GridSearchCV across three classifiers (95% reported accuracy).</td>
-            </tr>
-            <tr data-type="Original" data-search="energy-demand-time-series-forecasting akash12740 python arima sarima adf">
-              <td class="repo-name">
-                <a href="https://github.com/Akash12740/energy-demand-time-series-forecasting" target="_blank" rel="noopener noreferrer">energy-demand-time-series-forecasting</a>
-                <span class="repo-sublinks"><a href="./projects/energy-forecasting.html">Write-up</a></span>
-              </td>
-              <td class="repo-type">Original</td>
-              <td class="repo-lang">Python</td>
-              <td class="repo-date">2026-11-13</td>
-              <td class="repo-note">ADF stationarity testing and 24-month out-of-sample AR/MA/ARIMA/SARIMA forecasting benchmark.</td>
-            </tr>
-            <tr data-type="Original" data-search="smartheliods akash12740 jupyter notebook pvlib pysolar anomaly solar">
-              <td class="repo-name">
-                <a href="https://github.com/Akash12740/SmartHelioDS" target="_blank" rel="noopener noreferrer">SmartHelioDS</a>
-                <span class="repo-sublinks"><a href="./projects/smarthelio-solar-ml.html">Write-up</a></span>
-              </td>
-              <td class="repo-type">Original</td>
-              <td class="repo-lang">Jupyter Notebook</td>
-              <td class="repo-date">2025-06-29</td>
-              <td class="repo-note">Tilted-roof chimney shadow geometry (pvlib vs pysolar) and 3-model unsupervised PV anomaly detection.</td>
-            </tr>
-            <tr data-type="Original" data-search="ashu-website aksainibits-ai typescript vercel web">
-              <td class="repo-name">
-                <a href="https://github.com/aksainibits-ai/ashu-website" target="_blank" rel="noopener noreferrer">aksainibits-ai/ashu-website</a>
-                <span class="repo-sublinks"><a href="https://ashu-website-two.vercel.app" target="_blank" rel="noopener noreferrer">Live site</a></span>
-              </td>
-              <td class="repo-type">Original</td>
-              <td class="repo-lang">TypeScript</td>
-              <td class="repo-date">2026-12-22</td>
-              <td class="repo-note">TypeScript web project deployed on Vercel.</td>
-            </tr>
-            <tr data-type="Original" data-search="akash12740.github.io html website consulting tutoring">
-              <td class="repo-name">
-                <a href="https://github.com/Akash12740/akash12740.github.io" target="_blank" rel="noopener noreferrer">akash12740.github.io</a>
-                <span class="repo-sublinks"><a href="https://akash12740.github.io/" target="_blank" rel="noopener noreferrer">Live site</a></span>
-              </td>
-              <td class="repo-type">Original</td>
-              <td class="repo-lang">HTML</td>
-              <td class="repo-date">2026-12-30</td>
-              <td class="repo-note">Separate consulting, notes, and tutoring website.</td>
-            </tr>
-            <tr data-type="Original" data-search="python-for-data-science-akash akash12740 jupyter notebook streamlit pandas">
-              <td class="repo-name">
-                <a href="https://github.com/Akash12740/python-for-Data-science-akash" target="_blank" rel="noopener noreferrer">python-for-Data-science-akash</a>
-              </td>
-              <td class="repo-type">Original</td>
-              <td class="repo-lang">Jupyter Notebook</td>
-              <td class="repo-date">2025-06-18</td>
-              <td class="repo-note">56+ Python for data science practice notebooks, data files, and Streamlit setup.</td>
-            </tr>
-            <tr data-type="Original" data-search="akashsaini.github.io html portfolio earlier">
-              <td class="repo-name">
-                <a href="https://github.com/Akash12740/Akashsaini.github.io" target="_blank" rel="noopener noreferrer">Akashsaini.github.io</a>
-              </td>
-              <td class="repo-type">Original</td>
-              <td class="repo-lang">HTML</td>
-              <td class="repo-date">2025-06-11</td>
-              <td class="repo-note">Earlier personal portfolio site.</td>
-            </tr>
-            <tr data-type="Original" data-search="brancechatbot akash12740 chatbot">
-              <td class="repo-name">
-                <a href="https://github.com/Akash12740/Brancechatbot" target="_blank" rel="noopener noreferrer">Brancechatbot</a>
-              </td>
-              <td class="repo-type">Original</td>
-              <td class="repo-lang">&mdash;</td>
-              <td class="repo-date">2023-07-23</td>
-              <td class="repo-note">Chatbot repository (2023).</td>
-            </tr>
-            <tr data-type="Original" data-search="akash12740 profile readme config jupyter">
-              <td class="repo-name">
-                <a href="https://github.com/Akash12740/Akash12740" target="_blank" rel="noopener noreferrer">Akash12740</a>
-              </td>
-              <td class="repo-type">Original</td>
-              <td class="repo-lang">Jupyter Notebook</td>
-              <td class="repo-date">2021-11-02</td>
-              <td class="repo-note">GitHub profile README config.</td>
-            </tr>
-            <tr data-type="Original" data-search="swecha-voice akash12740 speech nlp">
-              <td class="repo-name">
-                <a href="https://github.com/Akash12740/Swecha-voice" target="_blank" rel="noopener noreferrer">Swecha-voice</a>
-              </td>
-              <td class="repo-type">Original</td>
-              <td class="repo-lang">&mdash;</td>
-              <td class="repo-date">2021-08-01</td>
-              <td class="repo-note">Reference link to the Swecha Voice speech recognition project.</td>
-            </tr>
-            <tr data-type="Fork" data-search="prmlt fork matlab machine learning bishop prml">
-              <td class="repo-name">
-                <a href="https://github.com/Akash12740/PRMLT" target="_blank" rel="noopener noreferrer">PRMLT</a>
-              </td>
-              <td class="repo-type fork">Fork</td>
-              <td class="repo-lang">&mdash;</td>
-              <td class="repo-date">2023-04-11</td>
-              <td class="repo-note">MATLAB implementations of algorithms from Bishop&rsquo;s PRML.</td>
-            </tr>
-            <tr data-type="Fork" data-search="fakenewsnet fork dataset misinformation research">
-              <td class="repo-name">
-                <a href="https://github.com/Akash12740/FakeNewsNet" target="_blank" rel="noopener noreferrer">FakeNewsNet</a>
-              </td>
-              <td class="repo-type fork">Fork</td>
-              <td class="repo-lang">&mdash;</td>
-              <td class="repo-date">2022-03-11</td>
-              <td class="repo-note">Dataset repository for fake news detection research.</td>
-            </tr>
-            <tr data-type="Fork" data-search="nirmaan_bits fork django website bits pilani">
-              <td class="repo-name">
-                <a href="https://github.com/Akash12740/nirmaan_bits" target="_blank" rel="noopener noreferrer">nirmaan_bits</a>
-              </td>
-              <td class="repo-type fork">Fork</td>
-              <td class="repo-lang">&mdash;</td>
-              <td class="repo-date">2021-07-06</td>
-              <td class="repo-note">Django site for Nirmaan Organization, BITS Pilani Chapter.</td>
-            </tr>
-            <tr data-type="Fork" data-search="gettingstartedwithgithubinbitsp fork bits pilani">
-              <td class="repo-name">
-                <a href="https://github.com/Akash12740/gettingStartedWithGitHubInBITSP" target="_blank" rel="noopener noreferrer">gettingStartedWithGitHubInBITSP</a>
-              </td>
-              <td class="repo-type fork">Fork</td>
-              <td class="repo-lang">&mdash;</td>
-              <td class="repo-date">2021-04-23</td>
-              <td class="repo-note">BITS Pilani GitHub onboarding repo.</td>
-            </tr>
-            <tr data-type="Fork" data-search="hyperspectral-reconstruction fork rgb imaging">
-              <td class="repo-name">
-                <a href="https://github.com/Akash12740/hyperspectral-reconstruction" target="_blank" rel="noopener noreferrer">hyperspectral-reconstruction</a>
-              </td>
-              <td class="repo-type fork">Fork</td>
-              <td class="repo-lang">&mdash;</td>
-              <td class="repo-date">2020-05-17</td>
-              <td class="repo-note">Reconstructing 31-band hyperspectral imagery from 3-band RGB input.</td>
-            </tr>
-          </tbody>
-        </table>
-        <p id="repo-empty" class="repo-empty" hidden>No repositories match your filter.</p>
-      </div>
-    </section>
-
-    <section id="experience" aria-labelledby="experience-heading">
-      <h2 id="experience-heading">Experience</h2>
-      <div class="exp-list">
-        <div class="exp-item">
-          <div class="exp-when">Aug 2025 &ndash; Present</div>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
           <div>
-            <h3>Learning Facilitator <span class="exp-org">&mdash; WILP, BITS Pilani</span></h3>
-            <ul>
-              <li>Work with faculty and technical teams to run digital platforms and facilitate AI-foundation courses: Computer Programming, Linear Algebra, and Optimization.</li>
-            </ul>
+            <p class="hero-eyebrow">Delhi, India &middot; Open to full-time &amp; remote roles</p>
+            <h1 id="hero-title">Akash Saini</h1>
+            <p class="hero-role">AI/ML &amp; Full-Stack Engineer &middot; M.Sc. Mathematics, BITS Pilani</p>
+            <p class="hero-bio">
+              I build retrieval-augmented generation pipelines, NLP classifiers, statistical forecasting models, and TypeScript/Next.js applications backed by Postgres. Previously worked on Gemini instruction fine-tuning and evaluation at Innodata, backend reliability at PCHF, and speech data pipelines at Swecha.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="./assets/resume-akash-saini.pdf" download="Akash_Saini_Resume.pdf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 20h14"></path>
+                </svg>
+                <span>Download Resume</span>
+              </a>
+              <a class="btn btn-secondary" href="#work">Selected Work</a>
+              <span class="copy-wrap">
+                <button type="button" class="btn btn-quiet" data-copy="aksainibits@gmail.com">Copy email</button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+
+            <div class="hero-contacts">
+              <a href="https://github.com/Akash12740" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://www.linkedin.com/in/akash-saini-83a42a1b1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://huggingface.co/spaces/Akash12740/rag-document-qa-demo" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+              <a href="mailto:aksainibits@gmail.com">aksainibits@gmail.com</a>
+              <a href="tel:+919636100337">+91 9636100337</a>
+            </div>
           </div>
+
+          <figure class="portrait-box">
+            <picture>
+              <source srcset="./assets/img/akash-saini.webp" type="image/webp">
+              <img src="./assets/img/akash-saini.jpg" alt="Akash Saini at the Department of Mathematics, BITS Pilani" width="232" height="290" fetchpriority="high">
+            </picture>
+          </figure>
         </div>
 
-        <div class="exp-item">
-          <div class="exp-when">Jan 2026 &ndash; Jun 2026</div>
-          <div>
-            <h3>AI/LLM Training Workflows, Senior Associate <span class="exp-org">&mdash; Innodata</span></h3>
-            <ul>
-              <li>Curated and audited large-scale text datasets for Gemini instruction fine-tuning, checking accuracy, context relevance, and AI safety compliance.</li>
-              <li>Used prompt-engineering evaluation workflows to test model outputs, find edge cases, and reduce hallucinations.</li>
-            </ul>
+        <div class="proof-strip" aria-label="Verified career highlights">
+          <div class="proof-cell">
+            <div class="proof-val">6,000&times;</div>
+            <div class="proof-label">Text training database scaled at Swecha</div>
           </div>
-        </div>
-
-        <div class="exp-item">
-          <div class="exp-when">Jul 2022 &ndash; Dec 2022</div>
-          <div>
-            <h3>Software Development Intern <span class="exp-org">&mdash; PCHF</span></h3>
-            <ul>
-              <li>Resolved 40+ bugs and wrote Java unit tests to improve reliability and regression coverage.</li>
-              <li>Built loan status update APIs and Python/MongoDB database scripts; added malicious file upload validation, token-expiry fixes with alerts, and duplicate customer record checks in Agile/SCRUM sprints.</li>
-            </ul>
+          <div class="proof-cell">
+            <div class="proof-val">40+</div>
+            <div class="proof-label">Production bugs fixed with tests at PCHF</div>
           </div>
-        </div>
-
-        <div class="exp-item">
-          <div class="exp-when">May 2021 &ndash; Jul 2021</div>
-          <div>
-            <h3>Machine Learning Engineer Intern <span class="exp-org">&mdash; Swecha</span></h3>
-            <ul>
-              <li>Automated Python text ingestion and preprocessing pipelines, scaling the training database by over 6,000&times;.</li>
-              <li>Led a 10-member team building Swecha Voice, an open-source NLP speech recognition system.</li>
-            </ul>
+          <div class="proof-cell">
+            <div class="proof-val">95%</div>
+            <div class="proof-label">Reported held-out accuracy (NLP pipeline)</div>
           </div>
-        </div>
-      </div>
-
-      <div class="edu-block">
-        <div>
-          <h3>Birla Institute of Technology and Science, Pilani <span class="exp-org">&mdash; Aug 2019 &ndash; May 2023</span></h3>
-          <p>Integrated M.Sc. in Mathematics (Pilani Campus). Relevant coursework: Machine Learning, Artificial Intelligence, Foundations of Data Science, Optimization, Probability &amp; Statistics, Information Retrieval, Linear Algebra, Applied Statistical Methods.</p>
-        </div>
-        <div>
-          <h3>Leadership</h3>
-          <p><strong>Head of Data Science Team</strong>, Mathematics Association (Aug 2021 &ndash; Jun 2022): founded and led a 10-member team building data analysis pipelines and internal technical docs.</p>
-          <p><strong>Head of Operations</strong>, Nirmaan Organization (Aug 2019 &ndash; Jun 2023): coordinated 100+ volunteers across large-scale community programs.</p>
+          <div class="proof-cell">
+            <div class="proof-val" id="hero-repo-count">16</div>
+            <div class="proof-label">Public repos indexed (live GitHub sync ready)</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="skills" aria-labelledby="skills-heading">
-      <h2 id="skills-heading">Technical Skills</h2>
-      <dl class="skills-grid">
-        <div>
-          <dt>AI &amp; ML</dt>
-          <dd>Python, PyTorch, TensorFlow, scikit-learn, Transformers (Hugging Face), NLTK, statsmodels</dd>
+    <!-- Selected Work -->
+    <section id="work" class="section" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="work-heading">Selected Engineering Work</h2>
+          </div>
+          <p class="section-sub">
+            Five case studies spanning applied LLM systems, a shipped Next.js + Supabase + OpenAI app, NLP, time-series modeling, and physics-informed ML.
+          </p>
         </div>
-        <div>
-          <dt>LLM &amp; Retrieval</dt>
-          <dd>RAG Pipelines, FAISS, Chroma, Sentence-Transformers, Prompt Engineering, LLM Evaluation &amp; Safety</dd>
+
+        <div class="work-grid">
+          <!-- 01 Featured Wide: RAG -->
+          <article class="work-card featured">
+            <div class="work-visual" aria-hidden="true">
+              <svg viewBox="0 0 380 185" role="presentation">
+                <rect x="8" y="10" width="364" height="165" rx="8" fill="var(--surface)" stroke="var(--border)"></rect>
+                <text x="24" y="34" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-subtle)">COSINE SIMILARITY GATE  (min_score = 0.25)</text>
+
+                <!-- Threshold dashed line at x=165 (0.25) -->
+                <line x1="176" y1="48" x2="176" y2="146" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+                <text x="176" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--accent)">0.25 cutoff</text>
+
+                <text x="24" y="68" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink)">safety_guide #0</text>
+                <rect x="130" y="57" width="196" height="15" rx="3" fill="var(--ok)"></rect>
+                <text x="332" y="68" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ok)">PASS</text>
+
+                <text x="24" y="99" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink)">mlops_doc #0</text>
+                <rect x="130" y="88" width="122" height="15" rx="3" fill="var(--ok)" opacity="0.82"></rect>
+                <text x="258" y="99" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ok)">PASS</text>
+
+                <text x="24" y="130" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-muted)">off_topic #2</text>
+                <rect x="130" y="119" width="26" height="15" rx="3" fill="var(--border-strong)"></rect>
+                <text x="190" y="130" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--err)">ABSTAIN</text>
+              </svg>
+            </div>
+            <div class="work-body">
+              <div class="work-kicker">
+                <span>01 &middot; Applied LLM</span>
+                <span class="badge-soft badge-ok">Live Demo</span>
+                <span class="badge-soft">Interactive Lab</span>
+              </div>
+              <h3><a href="./projects/rag-document-qa.html">RAG Document Q&amp;A Assistant</a></h3>
+              <p>
+                Citation-grounded retrieval pipeline combining 350-word overlapping chunks, L2-normalized <code>all-MiniLM-L6-v2</code> embeddings, FAISS inner-product search, and a <code>0.25</code> similarity threshold that forces <code>INSUFFICIENT_CONTEXT</code> abstention when evidence is missing. Includes an in-browser cosine gate simulator.
+              </p>
+              <div class="work-stack">Python &middot; FAISS &middot; Sentence-Transformers &middot; NumPy</div>
+              <div class="work-foot">
+                <a href="./projects/rag-document-qa.html">Read case study &amp; try simulator &rarr;</a>
+                <span class="work-foot-ext">
+                  <a href="https://huggingface.co/spaces/Akash12740/rag-document-qa-demo" target="_blank" rel="noopener noreferrer">HF Space &#8599;</a>
+                  <a href="https://github.com/Akash12740/rag-document-qa-assistant" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02: Full-Stack AI Legal Platform (ashu-website) -->
+          <article class="work-card">
+            <div class="work-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 132" role="presentation">
+                <rect x="14" y="24" width="90" height="44" rx="6" fill="var(--surface)" stroke="var(--border-strong)"></rect>
+                <text x="59" y="43" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="var(--ink)">Next.js 15</text>
+                <text x="59" y="57" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="var(--ink-muted)">EN / HI SSR</text>
+
+                <line x1="104" y1="46" x2="134" y2="46" stroke="var(--accent)" stroke-width="1.5"></line>
+
+                <rect x="135" y="12" width="98" height="32" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"></rect>
+                <text x="184" y="32" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--accent)">OpenAI + KB</text>
+
+                <rect x="135" y="54" width="98" height="32" rx="6" fill="var(--surface)" stroke="var(--border-strong)"></rect>
+                <text x="184" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink)">rate-limit.ts</text>
+
+                <line x1="233" y1="46" x2="258" y2="46" stroke="var(--accent)" stroke-width="1.5"></line>
+
+                <rect x="259" y="24" width="88" height="44" rx="6" fill="var(--ok-soft)" stroke="var(--ok)"></rect>
+                <text x="303" y="43" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="var(--ok)">Supabase</text>
+                <text x="303" y="57" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="var(--ok)">Postgres RLS</text>
+
+                <text x="180" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-subtle)">7 contract-test scripts &middot; Lighthouse CI &middot; Vercel</text>
+              </svg>
+            </div>
+            <div class="work-body">
+              <div class="work-kicker">
+                <span>02 &middot; Full-Stack AI</span>
+                <span class="badge-soft badge-ok">Live Production</span>
+              </div>
+              <h3><a href="./projects/ashu-legal-platform.html">Bilingual Legal Info &amp; AI Platform</a></h3>
+              <p>
+                Production Next.js 15 / React 19 / TypeScript site with English &amp; Hindi routing, Supabase Auth &amp; Postgres RLS, guided legal assistant (OpenAI API with curated deterministic fallback), rate limiting, and 7 contract-test suites.
+              </p>
+              <div class="work-stack">Next.js 15 &middot; TypeScript &middot; Supabase &middot; OpenAI &middot; Vercel</div>
+              <div class="work-foot">
+                <a href="./projects/ashu-legal-platform.html">Read case study &rarr;</a>
+                <span class="work-foot-ext">
+                  <a href="https://ashu-website-two.vercel.app/en" target="_blank" rel="noopener noreferrer">Live site &#8599;</a>
+                  <a href="https://github.com/aksainibits-ai/ashu-website" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03: Fake News NLP -->
+          <article class="work-card">
+            <div class="work-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 132" role="presentation">
+                <rect x="14" y="34" width="76" height="44" rx="5" fill="var(--surface)" stroke="var(--border-strong)"></rect>
+                <text x="52" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink)">NLTK</text>
+                <text x="52" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" fill="var(--ink-muted)">lemmatize</text>
+
+                <line x1="90" y1="56" x2="112" y2="56" stroke="var(--accent)" stroke-width="1.5"></line>
+
+                <rect x="113" y="34" width="84" height="44" rx="5" fill="var(--accent-soft)" stroke="var(--accent)"></rect>
+                <text x="155" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--accent)">TF-IDF</text>
+                <text x="155" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" fill="var(--accent)">(1,2)-gram</text>
+
+                <line x1="197" y1="56" x2="219" y2="56" stroke="var(--accent)" stroke-width="1.5"></line>
+
+                <rect x="220" y="18" width="126" height="76" rx="5" fill="var(--surface)" stroke="var(--border-strong)"></rect>
+                <text x="283" y="37" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="600" fill="var(--ink)">5-Fold GridSearch</text>
+                <text x="283" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--ink-muted)">MultinomialNB</text>
+                <text x="283" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--ink-muted)">LogisticRegression</text>
+                <text x="283" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--ink-muted)">PassiveAggressive</text>
+
+                <text x="180" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ok)">95% reported test accuracy &middot; leak-free Pipeline</text>
+              </svg>
+            </div>
+            <div class="work-body">
+              <div class="work-kicker">
+                <span>03 &middot; NLP &amp; Classification</span>
+                <span class="badge-soft">Interactive Lab</span>
+              </div>
+              <h3><a href="./projects/fake-news-detection.html">Fake News Detection Pipeline</a></h3>
+              <p>
+                Leak-free binary classifier pairing NLTK text normalization and sublinear (1,2)-gram TF-IDF inside a scikit-learn Pipeline, tuned via 5-fold stratified GridSearchCV and exported with <code>joblib</code>. Includes a live token-cleaning inspector.
+              </p>
+              <div class="work-stack">Python &middot; NLTK &middot; TF-IDF &middot; scikit-learn &middot; joblib</div>
+              <div class="work-foot">
+                <a href="./projects/fake-news-detection.html">Read case study &amp; inspect tokens &rarr;</a>
+                <span class="work-foot-ext">
+                  <a href="https://github.com/Akash12740/fake-news-detection-nlp" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04: Energy Forecasting -->
+          <article class="work-card">
+            <div class="work-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 132" role="presentation">
+                <line x1="28" y1="98" x2="340" y2="98" stroke="var(--border-strong)" stroke-width="1"></line>
+                <line x1="28" y1="18" x2="28" y2="98" stroke="var(--border-strong)" stroke-width="1"></line>
+                <!-- Holdout shading -->
+                <rect x="256" y="18" width="84" height="80" fill="var(--accent-soft)"></rect>
+                <line x1="256" y1="18" x2="256" y2="98" stroke="var(--accent)" stroke-dasharray="3 3"></line>
+                <text x="298" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" fill="var(--accent)">24-mo holdout</text>
+                <!-- Seasonal series schematic -->
+                <path d="M 30 84 Q 52 66 70 78 T 110 72 T 150 64 T 190 59 T 230 54 T 256 52" fill="none" stroke="var(--ink)" stroke-width="1.8"></path>
+                <path d="M 256 52 Q 276 68 296 48 T 338 44" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 2"></path>
+                <text x="180" y="117" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-subtle)">Schematic: ADF test &rarr; AR / MA / ARIMA / SARIMA</text>
+              </svg>
+            </div>
+            <div class="work-body">
+              <div class="work-kicker">
+                <span>04 &middot; Time-Series</span>
+                <span>Methodology Walkthrough</span>
+              </div>
+              <h3><a href="./projects/energy-forecasting.html">Energy Demand Forecasting</a></h3>
+              <p>
+                Comparative forecasting design over 15 years of monthly energy data: Augmented Dickey-Fuller stationarity testing on raw and differenced series, plus a 24-month out-of-sample SARIMAX suite evaluated on AIC, RMSE, and MAPE.
+              </p>
+              <div class="work-stack">Python &middot; statsmodels &middot; SARIMAX &middot; ADF &middot; Pandas</div>
+              <div class="work-foot">
+                <a href="./projects/energy-forecasting.html">Read methodology &rarr;</a>
+                <span class="work-foot-ext">
+                  <a href="https://github.com/Akash12740/energy-demand-time-series-forecasting" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05: SmartHelioDS -->
+          <article class="work-card">
+            <div class="work-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 132" role="presentation">
+                <!-- Proportional 3-detector consensus diagram -->
+                <circle cx="145" cy="54" r="36" fill="var(--accent)" opacity="0.16" stroke="var(--accent)" stroke-width="1.3"></circle>
+                <circle cx="205" cy="54" r="36" fill="var(--ok)" opacity="0.16" stroke="var(--ok)" stroke-width="1.3"></circle>
+                <circle cx="175" cy="84" r="36" fill="var(--warn)" opacity="0.14" stroke="var(--warn)" stroke-width="1.3"></circle>
+                <text x="175" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="var(--ink)">31</text>
+                <text x="175" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="var(--ink-secondary)">all 3 agree</text>
+                <text x="72" y="48" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--accent)">IF: 145</text>
+                <text x="248" y="48" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--ok)">LOF: 145</text>
+                <text x="220" y="106" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--warn)">OCSVM: 170</text>
+              </svg>
+            </div>
+            <div class="work-body">
+              <div class="work-kicker">
+                <span>05 &middot; Physics &amp; Anomaly ML</span>
+                <span class="badge-soft">Verified Outputs</span>
+              </div>
+              <h3><a href="./projects/smarthelio-solar-ml.html">Solar Shadow &amp; PV Anomaly Detection</a></h3>
+              <p>
+                Two executed notebooks: 3D tilted-roof chimney shadow vector math (<code>pysolar 2.0038 m&sup2;</code> vs. <code>pvlib 2.0042 m&sup2;</code>; 2022 min <code>1.2331 m&sup2;</code>) and 3-model unsupervised PV anomaly consensus flagging 31 unanimous dropout events.
+              </p>
+              <div class="work-stack">Python &middot; pvlib &middot; pysolar &middot; Isolation Forest &middot; LOF &middot; OCSVM</div>
+              <div class="work-foot">
+                <a href="./projects/smarthelio-solar-ml.html">Explore charts &amp; notebooks &rarr;</a>
+                <span class="work-foot-ext">
+                  <a href="https://github.com/Akash12740/SmartHelioDS" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+                </span>
+              </div>
+            </div>
+          </article>
         </div>
-        <div>
-          <dt>MLOps &amp; Backend</dt>
-          <dd>Docker, Kubernetes, GitHub Actions, Java (Unit Tests), REST APIs, Git</dd>
+      </div>
+    </section>
+
+    <!-- Interactive Repository Explorer -->
+    <section id="repositories" class="section" aria-labelledby="repos-heading">
+      <div class="container" id="repo-explorer">
+        <div class="section-head">
+          <div>
+            <h2 id="repos-heading">Repository Directory</h2>
+          </div>
+          <p class="section-sub">
+            All public repos currently accessible on <code>Akash12740</code> and <code>aksainibits-ai</code>. Syncs automatically when new public repositories are pushed.
+          </p>
         </div>
-        <div>
-          <dt>Data &amp; Systems</dt>
-          <dd>SQL, PostgreSQL, MySQL, MongoDB, Pandas, NumPy, Linux</dd>
+
+        <div class="lang-summary" aria-label="Language distribution across indexed repositories">
+          <div id="lang-bar" class="lang-bar"></div>
+          <div id="lang-legend" class="lang-legend"></div>
         </div>
-      </dl>
+
+        <div class="repo-toolbar">
+          <input id="repo-search" class="repo-search" type="search" placeholder="Search repositories, stack, or notes..." aria-label="Search repositories">
+
+          <div class="seg-group" role="group" aria-label="Filter by category">
+            <button type="button" class="seg-btn" data-cat="all" aria-pressed="true">All</button>
+            <button type="button" class="seg-btn" data-cat="ai-ml" aria-pressed="false">AI &amp; ML</button>
+            <button type="button" class="seg-btn" data-cat="fullstack" aria-pressed="false">Web / Full-Stack</button>
+            <button type="button" class="seg-btn" data-cat="notebooks" aria-pressed="false">Notebooks</button>
+            <button type="button" class="seg-btn" data-cat="forks" aria-pressed="false">Forks</button>
+          </div>
+
+          <select id="repo-lang" class="repo-select" aria-label="Filter by language">
+            <option value="all">All languages</option>
+          </select>
+
+          <select id="repo-sort" class="repo-select" aria-label="Sort repositories">
+            <option value="updated">Sort: Recently updated</option>
+            <option value="name">Sort: Name (A&ndash;Z)</option>
+          </select>
+
+          <div class="seg-group" role="group" aria-label="View mode">
+            <button type="button" class="seg-btn" data-view="table" aria-pressed="true">Table</button>
+            <button type="button" class="seg-btn" data-view="grid" aria-pressed="false">Cards</button>
+          </div>
+        </div>
+
+        <div class="repo-status-bar">
+          <span id="repo-count">16 of 16 repositories</span>
+          <span>
+            <span id="repo-sync-note"></span>
+            <button type="button" id="repo-sync-btn" class="sync-btn">Sync GitHub</button>
+          </span>
+        </div>
+
+        <div id="repo-table-wrap" class="table-wrap">
+          <table class="repo-table">
+            <thead>
+              <tr>
+                <th>Repository</th>
+                <th>Type</th>
+                <th>Language</th>
+                <th>Updated</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody id="repo-tbody">
+              <tr>
+                <td class="repo-name-cell"><a href="https://github.com/Akash12740/rag-document-qa-assistant" target="_blank" rel="noopener noreferrer">rag-document-qa-assistant</a><span class="repo-inline-links"><a href="./projects/rag-document-qa.html">Case study</a> &middot; <a href="https://huggingface.co/spaces/Akash12740/rag-document-qa-demo" target="_blank" rel="noopener noreferrer">Live demo</a></span></td>
+                <td><span class="repo-type-pill">Original</span></td>
+                <td class="repo-lang-cell">Python</td>
+                <td class="repo-date-cell">2026-11-13</td>
+                <td class="repo-desc-cell">FAISS vector search RAG pipeline with L2-normalized MiniLM embeddings, cosine similarity gate (0.25), and mandatory citations.</td>
+              </tr>
+              <tr>
+                <td class="repo-name-cell"><a href="https://github.com/aksainibits-ai/ashu-website" target="_blank" rel="noopener noreferrer">aksainibits-ai/ashu-website</a><span class="repo-inline-links"><a href="./projects/ashu-legal-platform.html">Case study</a> &middot; <a href="https://ashu-website-two.vercel.app/en" target="_blank" rel="noopener noreferrer">Live demo</a></span></td>
+                <td><span class="repo-type-pill">Original</span></td>
+                <td class="repo-lang-cell">TypeScript</td>
+                <td class="repo-date-cell">2026-12-22</td>
+                <td class="repo-desc-cell">Bilingual (EN/HI) Next.js 15, React 19, Supabase Postgres/RLS &amp; OpenAI legal assistant platform with 7 contract-test scripts.</td>
+              </tr>
+              <tr>
+                <td class="repo-name-cell"><a href="https://github.com/Akash12740/fake-news-detection-nlp" target="_blank" rel="noopener noreferrer">fake-news-detection-nlp</a><span class="repo-inline-links"><a href="./projects/fake-news-detection.html">Case study</a></span></td>
+                <td><span class="repo-type-pill">Original</span></td>
+                <td class="repo-lang-cell">Python</td>
+                <td class="repo-date-cell">2026-11-13</td>
+                <td class="repo-desc-cell">NLTK cleaning, sublinear (1,2)-gram TF-IDF, and 5-fold stratified GridSearchCV across three classifiers (95% reported test accuracy).</td>
+              </tr>
+              <tr>
+                <td class="repo-name-cell"><a href="https://github.com/Akash12740/energy-demand-time-series-forecasting" target="_blank" rel="noopener noreferrer">energy-demand-time-series-forecasting</a><span class="repo-inline-links"><a href="./projects/energy-forecasting.html">Case study</a></span></td>
+                <td><span class="repo-type-pill">Original</span></td>
+                <td class="repo-lang-cell">Python</td>
+                <td class="repo-date-cell">2026-11-13</td>
+                <td class="repo-desc-cell">ADF stationarity testing and 24-month out-of-sample AR/MA/ARIMA/SARIMA forecasting design evaluated on AIC, RMSE, and MAPE.</td>
+              </tr>
+              <tr>
+                <td class="repo-name-cell"><a href="https://github.com/Akash12740/SmartHelioDS" target="_blank" rel="noopener noreferrer">SmartHelioDS</a><span class="repo-inline-links"><a href="./projects/smarthelio-solar-ml.html">Case study</a></span></td>
+                <td><span class="repo-type-pill">Original</span></td>
+                <td class="repo-lang-cell">Jupyter Notebook</td>
+                <td class="repo-date-cell">2025-06-29</td>
+                <td class="repo-desc-cell">Tilted-roof chimney shadow vector math (pvlib vs pysolar, 0.0004 m&sup2; delta) and 3-model unsupervised PV anomaly consensus (31 points).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="repo-cards" class="repo-cards" hidden></div>
+        <p id="repo-empty" class="repo-empty" hidden>No repositories match your filters.</p>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section" aria-labelledby="exp-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="exp-heading">Experience &amp; Education</h2>
+          <p class="section-sub">Ordered to match the downloadable resume PDF for quick cross-checking.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="exp-row">
+            <div class="exp-date">Aug 2025 &ndash; Present<span class="exp-company">WILP, BITS Pilani</span></div>
+            <div>
+              <h3 class="exp-role">Learning Facilitator</h3>
+              <ul class="exp-bullets">
+                <li>Partner with faculty and technical teams to run digital platforms and facilitate core AI-foundation courses: <strong>Computer Programming</strong>, <strong>Linear Algebra</strong>, and <strong>Optimization</strong>.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-row">
+            <div class="exp-date">Jan 2026 &ndash; Jun 2026<span class="exp-company">Innodata</span></div>
+            <div>
+              <h3 class="exp-role">AI/LLM Training Workflows &mdash; Senior Associate</h3>
+              <ul class="exp-bullets">
+                <li>Curated and audited large-scale text datasets for <strong>Gemini instruction fine-tuning</strong>, enforcing accuracy, context relevance, and AI safety standards.</li>
+                <li>Applied prompt-engineering evaluation workflows to surface edge cases and mitigate hallucinations.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-row">
+            <div class="exp-date">Jul 2022 &ndash; Dec 2022<span class="exp-company">PCHF</span></div>
+            <div>
+              <h3 class="exp-role">Software Development Intern</h3>
+              <ul class="exp-bullets">
+                <li>Resolved <strong>40+ production bugs</strong> and wrote Java unit tests to improve regression coverage.</li>
+                <li>Deployed <strong>loan status update APIs</strong> and Python/MongoDB scripts; hardened upload security, resolved token-expiry downtime with alerts, and eliminated duplicate customer records in Agile/SCRUM sprints.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-row">
+            <div class="exp-date">May 2021 &ndash; Jul 2021<span class="exp-company">Swecha</span></div>
+            <div>
+              <h3 class="exp-role">Machine Learning Engineer Intern</h3>
+              <ul class="exp-bullets">
+                <li>Built automated Python ingestion and preprocessing pipelines scaling the training database by <strong>over 6,000&times;</strong>.</li>
+                <li>Led a <strong>10-member team</strong> building <em>Swecha Voice</em>, an open-source NLP speech recognition system.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="edu-grid">
+          <div class="edu-card">
+            <h3>Education</h3>
+            <div class="title">Birla Institute of Technology and Science, Pilani</div>
+            <div class="sub">Integrated M.Sc. in Mathematics &middot; Aug 2019 &ndash; May 2023</div>
+            <p><strong>Coursework:</strong> Machine Learning, Artificial Intelligence, Foundations of Data Science, Optimization, Probability &amp; Statistics, Information Retrieval, Linear Algebra, Applied Statistical Methods.</p>
+          </div>
+          <div class="edu-card">
+            <h3>Leadership</h3>
+            <p><strong>Head of Data Science Team</strong>, Mathematics Association (Aug 2021 &ndash; Jun 2022) &mdash; founded and led a 10-member analytics team building data pipelines and technical documentation.</p>
+            <p><strong>Head of Operations</strong>, Nirmaan Organization (Aug 2019 &ndash; Jun 2023) &mdash; directed operations across 100+ volunteers for large-scale community initiatives.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="skills-heading">Technical Stack</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-col">
+            <h3>AI &amp; ML</h3>
+            <ul>
+              <li>Python</li>
+              <li>PyTorch &amp; TensorFlow</li>
+              <li>scikit-learn</li>
+              <li>Transformers (Hugging Face)</li>
+              <li>NLTK &amp; statsmodels</li>
+            </ul>
+          </div>
+          <div class="skill-col">
+            <h3>LLM &amp; Retrieval</h3>
+            <ul>
+              <li>RAG Pipelines</li>
+              <li>FAISS &amp; Chroma</li>
+              <li>Sentence-Transformers</li>
+              <li>OpenAI API</li>
+              <li>LLM Evals &amp; Guardrails</li>
+            </ul>
+          </div>
+          <div class="skill-col">
+            <h3>Full-Stack &amp; MLOps</h3>
+            <ul>
+              <li>TypeScript &amp; React 19</li>
+              <li>Next.js 15 (App Router)</li>
+              <li>Docker &amp; Kubernetes</li>
+              <li>GitHub Actions &amp; Vercel</li>
+              <li>Java Unit Tests &amp; REST APIs</li>
+            </ul>
+          </div>
+          <div class="skill-col">
+            <h3>Data &amp; Systems</h3>
+            <ul>
+              <li>PostgreSQL &amp; Supabase RLS</li>
+              <li>MySQL &amp; MongoDB</li>
+              <li>SQL</li>
+              <li>Pandas &amp; NumPy</li>
+              <li>Linux &amp; Git</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2 id="contact-heading">Ready to interview for AI/ML, Applied LLM, or full-stack roles.</h2>
+            <p>Based in Delhi, India &middot; available for remote or on-site engineering teams. Download the resume PDF or reach out directly.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="./assets/resume-akash-saini.pdf" download="Akash_Saini_Resume.pdf">Download Resume (PDF)</a>
+              <a class="btn btn-secondary" href="mailto:aksainibits@gmail.com">Send Email</a>
+            </div>
+          </div>
+          <div class="contact-list">
+            <div class="contact-row">
+              <div>
+                <span class="contact-row-label">Email</span>
+                <a href="mailto:aksainibits@gmail.com">aksainibits@gmail.com</a>
+              </div>
+              <span class="copy-wrap">
+                <button type="button" class="btn btn-quiet" data-copy="aksainibits@gmail.com" style="min-height:30px;padding:0.25rem 0.6rem;font-size:0.78rem;">Copy</button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+            <div class="contact-row">
+              <div>
+                <span class="contact-row-label">Phone / WhatsApp</span>
+                <a href="tel:+919636100337">+91 9636100337</a>
+              </div>
+              <span class="copy-wrap">
+                <button type="button" class="btn btn-quiet" data-copy="+91 9636100337" style="min-height:30px;padding:0.25rem 0.6rem;font-size:0.78rem;">Copy</button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-row">
-      <span>Akash Saini &middot; <a href="mailto:aksainibits@gmail.com">aksainibits@gmail.com</a> &middot; <a href="tel:+919636100337">+91 9636100337</a></span>
-      <span>
-        <button type="button" class="print-btn" data-print>Print page</button>
-        &middot;
-        <a href="./assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
-      </span>
+    <div class="container footer-inner">
+      <span>Akash Saini &middot; BITS Pilani M.Sc. Mathematics</span>
+      <div class="footer-links">
+        <a href="https://github.com/Akash12740" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/akash-saini-83a42a1b1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://huggingface.co/spaces/Akash12740/rag-document-qa-demo" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+        <button type="button" class="text-btn" data-print>Print summary</button>
+      </div>
     </div>
   </footer>
 </body>

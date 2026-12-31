@@ -3,104 +3,124 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var s=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=s==="light"||s==="dark"?s:"light dark"}catch(e){}</script>
   <title>Energy Demand Time-Series Forecasting — Akash Saini</title>
-  <meta name="description" content="Methodology notes: 15-year monthly energy series, ADF stationarity testing, and 24-month holdout comparison of AR, MA, ARIMA, and SARIMA.">
+  <meta name="description" content="Methodology walkthrough: ADF stationarity testing and 24-month out-of-sample AR/MA/ARIMA/SARIMA benchmarking on AIC, RMSE, and MAPE.">
   <meta property="og:title" content="Energy Demand Time-Series Forecasting — Akash Saini">
   <meta property="og:image" content="https://aksainibits-ai.github.io/portfolio/assets/img/og-preview.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EAS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/styles.css">
   <script src="../assets/js/main.js" defer></script>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231f2328'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='14' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EAS%3C/text%3E%3C/svg%3E">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../index.html">Akash Saini</a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="../index.html#projects" aria-current="page">Projects</a>
-        <a href="../index.html#repositories">Repositories</a>
-        <a href="../index.html#experience">Experience</a>
-        <a href="../assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
-      </nav>
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-monogram" aria-hidden="true">AS</span><span>Akash Saini</span></a>
+      <div class="header-right">
+        <nav aria-label="Primary">
+          <ul id="primary-nav" class="nav-links">
+            <li><a href="../index.html#work" aria-current="page">Work</a></li>
+            <li><a href="../index.html#repositories">Repositories</a></li>
+            <li><a href="../index.html#experience">Experience</a></li>
+            <li><a href="../index.html#skills">Skills</a></li>
+            <li><a class="nav-resume" href="../assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" data-menu-toggle aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="main" class="article-wrap">
-    <div class="article-head">
-      <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#projects">Projects</a> / Energy Forecasting</div>
-      <h1>Energy Demand Time-Series Forecasting</h1>
-      <p>Methodology walkthrough for modeling 15 years of monthly energy data: Augmented Dickey-Fuller stationarity testing and a 24-month out-of-sample benchmark across AR, MA, ARIMA, and SARIMA.</p>
-      <div class="article-links">
-        <a href="https://github.com/Akash12740/energy-demand-time-series-forecasting" target="_blank" rel="noopener noreferrer">Repository on GitHub</a>
+  <main id="main">
+    <section class="case-hero">
+      <div class="prose-container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>/</span><a href="../index.html#work">Work</a><span>/</span><span>Energy Forecasting</span>
+        </nav>
+        <h1>Energy Demand Time-Series Forecasting</h1>
+        <p class="case-tldr">
+          A comparative statistical forecasting methodology over 15 years of monthly energy data: Augmented Dickey-Fuller stationarity testing paired with a 24-month out-of-sample benchmark across AR, MA, ARIMA, and SARIMA specifications.
+        </p>
+        <div class="case-actions">
+          <a class="btn btn-primary" href="https://github.com/Akash12740/energy-demand-time-series-forecasting" target="_blank" rel="noopener noreferrer">Repository on GitHub &#8599;</a>
+        </div>
+        <dl class="meta-grid">
+          <div><dt>Domain</dt><dd>Statistical Forecasting</dd></div>
+          <div><dt>Core Stack</dt><dd>Python, statsmodels, Pandas</dd></div>
+          <div><dt>Holdout</dt><dd>24 months (temporal split)</dd></div>
+          <div><dt>Metrics</dt><dd>AIC, RMSE &amp; MAPE (%)</dd></div>
+        </dl>
       </div>
-      <dl class="kv-strip">
-        <div><dt>Domain</dt><dd>Time-Series Modeling</dd></div>
-        <div><dt>Stack</dt><dd>Python, statsmodels, Pandas</dd></div>
-        <div><dt>Holdout</dt><dd>24 months</dd></div>
-        <div><dt>Metrics</dt><dd>AIC, RMSE, MAPE</dd></div>
-      </dl>
-    </div>
+    </section>
 
-    <div class="article-body">
-      <section>
-        <h2>Workflow</h2>
-        <div class="diagram">
+    <div class="prose-container">
+      <section class="case-section">
+        <h2>Forecasting Workflow</h2>
+        <div class="diagram-box">
           <svg viewBox="0 0 720 118" role="img" aria-labelledby="ts-t ts-d">
             <title id="ts-t">Energy demand forecasting workflow</title>
-            <desc id="ts-d">15-year monthly energy data undergoes ADF stationarity test, 24-month temporal split, SARIMAX suite fitting, and comparison by AIC, RMSE, and MAPE.</desc>
+            <desc id="ts-d">15-year monthly data passes through ADF stationarity check, 24-month temporal split, SARIMAX benchmark suite, and AIC/RMSE/MAPE ranking.</desc>
             <defs>
-              <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2328"></path>
-              </marker>
+              <marker id="arr-ts" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"></path></marker>
             </defs>
-            <rect x="8" y="28" width="128" height="56" rx="4" fill="#f6f8fa" stroke="#8c959f"></rect>
-            <text x="72" y="52" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#1f2328">15-Yr Monthly</text>
-            <text x="72" y="68" text-anchor="middle" font-family="monospace" font-size="9" fill="#59636e">MS freq, interp.</text>
-            <line x1="136" y1="56" x2="162" y2="56" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-t)"></line>
+            <rect x="8" y="28" width="128" height="56" rx="6" fill="var(--surface-2)" stroke="var(--border-strong)"></rect>
+            <text x="72" y="52" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--ink)">15-Yr Monthly</text>
+            <text x="72" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-muted)">MS freq, interp.</text>
+            <line x1="136" y1="56" x2="162" y2="56" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arr-ts)"></line>
 
-            <rect x="164" y="28" width="136" height="56" rx="4" fill="#ddf4ff" stroke="#0969da"></rect>
-            <text x="232" y="52" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#0550ae">ADF Test</text>
-            <text x="232" y="68" text-anchor="middle" font-family="monospace" font-size="9" fill="#0969da">raw vs 1st diff</text>
-            <line x1="300" y1="56" x2="326" y2="56" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-t)"></line>
+            <rect x="164" y="28" width="136" height="56" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"></rect>
+            <text x="232" y="52" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--accent)">ADF Test</text>
+            <text x="232" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--accent)">raw vs 1st diff</text>
+            <line x1="300" y1="56" x2="326" y2="56" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arr-ts)"></line>
 
-            <rect x="328" y="28" width="124" height="56" rx="4" fill="#f6f8fa" stroke="#8c959f"></rect>
-            <text x="390" y="52" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#1f2328">Temporal Split</text>
-            <text x="390" y="68" text-anchor="middle" font-family="monospace" font-size="9" fill="#59636e">24-mo holdout</text>
-            <line x1="452" y1="56" x2="478" y2="56" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-t)"></line>
+            <rect x="328" y="28" width="124" height="56" rx="6" fill="var(--surface-2)" stroke="var(--border-strong)"></rect>
+            <text x="390" y="52" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--ink)">Temporal Split</text>
+            <text x="390" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-muted)">24-mo holdout</text>
+            <line x1="452" y1="56" x2="478" y2="56" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arr-ts)"></line>
 
-            <rect x="480" y="16" width="128" height="80" rx="4" fill="#f6f8fa" stroke="#0969da"></rect>
-            <text x="544" y="36" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#0550ae">SARIMAX Suite</text>
-            <text x="544" y="52" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#59636e">AR(2,1,0)</text>
-            <text x="544" y="64" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#59636e">MA(0,1,2)</text>
-            <text x="544" y="76" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#59636e">ARIMA(2,1,2)</text>
-            <text x="544" y="88" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#0969da">SARIMA(1,1,1)(1,1,1,12)</text>
-            <line x1="608" y1="56" x2="630" y2="56" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-t)"></line>
+            <rect x="480" y="16" width="128" height="80" rx="6" fill="var(--surface-2)" stroke="var(--accent)"></rect>
+            <text x="544" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--accent)">SARIMAX Suite</text>
+            <text x="544" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--ink-muted)">AR(2,1,0)</text>
+            <text x="544" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--ink-muted)">MA(0,1,2)</text>
+            <text x="544" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--ink-muted)">ARIMA(2,1,2)</text>
+            <text x="544" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--accent)">SARIMA(1,1,1)(1,1,1,12)</text>
+            <line x1="608" y1="56" x2="630" y2="56" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arr-ts)"></line>
 
-            <rect x="632" y="28" width="80" height="56" rx="4" fill="#dafbe1" stroke="#1a7f37"></rect>
-            <text x="672" y="52" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#116329">Compare</text>
-            <text x="672" y="68" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#1a7f37">AIC/RMSE/MAPE</text>
+            <rect x="632" y="28" width="80" height="56" rx="6" fill="var(--ok-soft)" stroke="var(--ok)"></rect>
+            <text x="672" y="52" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--ok)">Compare</text>
+            <text x="672" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--ok)">AIC/RMSE/MAPE</text>
           </svg>
         </div>
       </section>
 
-      <section>
-        <h2>Model Specifications &amp; Evaluation Logic</h2>
+      <section class="case-section">
+        <h2>Model Specifications &amp; Evaluation Function</h2>
         <div class="table-wrap">
           <table class="data-table">
-            <thead>
-              <tr><th>Model Family</th><th><code>(p,d,q)</code></th><th><code>(P,D,Q,s)</code></th><th>Role</th></tr>
-            </thead>
+            <thead><tr><th>Model Family</th><th><code>(p,d,q)</code></th><th><code>(P,D,Q,s)</code></th><th>Role</th></tr></thead>
             <tbody>
               <tr><td class="num"><code>AR(2,1,0)</code></td><td class="num">(2, 1, 0)</td><td class="num">(0, 0, 0, 0)</td><td>Autoregressive differenced baseline</td></tr>
               <tr><td class="num"><code>MA(0,1,2)</code></td><td class="num">(0, 1, 2)</td><td class="num">(0, 0, 0, 0)</td><td>Moving-average baseline</td></tr>
               <tr><td class="num"><code>ARIMA(2,1,2)</code></td><td class="num">(2, 1, 2)</td><td class="num">(0, 0, 0, 0)</td><td>Non-seasonal combined model</td></tr>
-              <tr><td class="num"><code>SARIMA(1,1,1)(1,1,1,12)</code></td><td class="num">(1, 1, 1)</td><td class="num">(1, 1, 1, 12)</td><td>Annual seasonality model</td></tr>
+              <tr><td class="num"><code>SARIMA(1,1,1)(1,1,1,12)</code></td><td class="num">(1, 1, 1)</td><td class="num">(1, 1, 1, 12)</td><td>Explicit annual seasonality model</td></tr>
             </tbody>
           </table>
         </div>
 
-        <div class="code-wrap">
-          <div class="code-bar"><span>forecast.py (evaluate_models)</span><span>python</span></div>
+        <div class="code-block">
+          <div class="code-head"><span>forecast.py (evaluate_models)</span><span>python</span></div>
           <pre><code><span class="tok-kw">def</span> <span class="tok-fn">evaluate_models</span>(series: pd.Series, test_months: <span class="tok-cls">int</span> = <span class="tok-num">24</span>) -&gt; pd.DataFrame:
     train, test = series.iloc[:-test_months], series.iloc[-test_months:]
     specs = {
@@ -128,31 +148,31 @@
     <span class="tok-kw">return</span> pd.DataFrame(rows).sort_values(<span class="tok-str">"RMSE"</span>).reset_index(drop=<span class="tok-kw">True</span>)</code></pre>
         </div>
 
-        <div class="note">
-          <strong>Scope note:</strong> This page documents the modeling methodology. Because the original state-energy dataset and benchmark output tables are not committed to the public repository, no numeric error-reduction claim is made here.
+        <div class="callout">
+          <strong>Scope Note:</strong> This page documents the statistical modeling methodology. Because the original state-energy dataset and benchmark output tables are not committed to the public repository, no unverified error-reduction percentage is claimed here.
         </div>
       </section>
 
-      <section>
-        <h2>Next Steps</h2>
+      <section class="case-section">
+        <h2>Production Extensions</h2>
         <ul>
           <li>Replace the single 24-month holdout with rolling-origin cross-validation across multiple seasonal cycles.</li>
-          <li>Include exogenous weather variables (cooling/heating degree-days) in <code>SARIMAX(..., exog=...)</code> and check Ljung-Box residual autocorrelation.</li>
-          <li>Export 80% / 95% forecast intervals alongside point estimates for planning reserve margins.</li>
+          <li>Add exogenous weather drivers (cooling/heating degree-days) in <code>SARIMAX(..., exog=...)</code> and run Ljung-Box tests on residuals.</li>
+          <li>Emit 80% / 95% confidence bounds alongside point forecasts for grid reserve planning.</li>
         </ul>
       </section>
     </div>
 
-    <nav class="pager" aria-label="Project navigation">
-      <a href="./fake-news-detection.html">&larr; Previous: Fake News Detection</a>
-      <a href="./smarthelio-solar-ml.html">Next: Solar Shadow &amp; PV Anomalies &rarr;</a>
+    <nav class="prose-container pager" aria-label="Case study navigation">
+      <a class="pager-link" href="./fake-news-detection.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Fake News Detection Pipeline</span></a>
+      <a class="pager-link next" href="./smarthelio-solar-ml.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Solar Shadow &amp; PV Anomalies</span></a>
     </nav>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-row">
-      <span>Akash Saini &middot; <a href="mailto:aksainibits@gmail.com">aksainibits@gmail.com</a></span>
-      <button type="button" class="print-btn" data-print>Print page</button>
+    <div class="container footer-inner">
+      <span>Akash Saini &middot; aksainibits@gmail.com</span>
+      <button type="button" class="text-btn" data-print>Print case study</button>
     </div>
   </footer>
 </body>

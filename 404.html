@@ -3,26 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Page not found — Akash Saini</title>
+  <meta name="color-scheme" content="light dark">
+  <script>try{var s=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=s==="light"||s==="dark"?s:"light dark"}catch(e){}</script>
+  <title>Page Not Found — Akash Saini</title>
   <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EAS%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./assets/css/styles.css">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231f2328'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='14' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EAS%3C/text%3E%3C/svg%3E">
+  <script src="./assets/js/main.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="./index.html">Akash Saini</a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="./index.html#projects">Projects</a>
-        <a href="./index.html#repositories">Repositories</a>
-        <a href="./assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
+    <div class="container header-inner">
+      <a class="brand" href="./index.html"><span class="brand-monogram" aria-hidden="true">AS</span><span>Akash Saini</span></a>
+      <nav aria-label="Primary">
+        <ul class="nav-links" style="display:flex;position:static;flex-direction:row;border:0;box-shadow:none;background:transparent;width:auto;padding:0;">
+          <li><a href="./index.html#work">Work</a></li>
+          <li><a href="./index.html#repositories">Repositories</a></li>
+        </ul>
       </nav>
     </div>
   </header>
-  <main class="wrap not-found">
+  <main class="container not-found">
+    <p class="hero-eyebrow">404</p>
     <h1>Page not found</h1>
-    <p>That link does not exist on this site.</p>
-    <p><a href="./index.html">&larr; Back to home</a></p>
+    <p>That link may have moved or been mistyped.</p>
+    <a class="btn btn-primary" href="./index.html">Back to overview</a>
   </main>
 </body>
 </html>

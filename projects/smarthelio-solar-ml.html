@@ -3,163 +3,183 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var s=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=s==="light"||s==="dark"?s:"light dark"}catch(e){}</script>
   <title>Solar Shadow Modeling &amp; PV Anomaly Detection — Akash Saini</title>
-  <meta name="description" content="SmartHelioDS notebooks: 3D tilted-roof shadow vector geometry (pvlib vs pysolar) and 3-model unsupervised PV anomaly consensus.">
+  <meta name="description" content="SmartHelioDS notebooks: tilted-roof chimney shadow geometry (pvlib vs pysolar) and 3-model unsupervised PV anomaly consensus with interactive visualizations.">
   <meta property="og:title" content="Solar Shadow Modeling &amp; PV Anomaly Detection — Akash Saini">
   <meta property="og:image" content="https://aksainibits-ai.github.io/portfolio/assets/img/og-preview.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EAS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/styles.css">
   <script src="../assets/js/main.js" defer></script>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231f2328'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='14' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EAS%3C/text%3E%3C/svg%3E">
+  <script src="../assets/js/demos.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../index.html">Akash Saini</a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="../index.html#projects" aria-current="page">Projects</a>
-        <a href="../index.html#repositories">Repositories</a>
-        <a href="../index.html#experience">Experience</a>
-        <a href="../assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
-      </nav>
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-monogram" aria-hidden="true">AS</span><span>Akash Saini</span></a>
+      <div class="header-right">
+        <nav aria-label="Primary">
+          <ul id="primary-nav" class="nav-links">
+            <li><a href="../index.html#work" aria-current="page">Work</a></li>
+            <li><a href="../index.html#repositories">Repositories</a></li>
+            <li><a href="../index.html#experience">Experience</a></li>
+            <li><a href="../index.html#skills">Skills</a></li>
+            <li><a class="nav-resume" href="../assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" data-menu-toggle aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="main" class="article-wrap">
-    <div class="article-head">
-      <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#projects">Projects</a> / SmartHelioDS</div>
-      <h1>Solar Shadow Modeling &amp; PV Anomaly Detection</h1>
-      <p>Two executed Jupyter notebooks for the SmartHelio Data Science challenge: 3D tilted-roof chimney shadow projection and unsupervised anomaly detection on 1-minute PV power telemetry.</p>
-      <div class="article-links">
-        <a href="https://github.com/Akash12740/SmartHelioDS" target="_blank" rel="noopener noreferrer">Notebooks &amp; reports on GitHub</a>
+  <main id="main">
+    <section class="case-hero">
+      <div class="prose-container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>/</span><a href="../index.html#work">Work</a><span>/</span><span>SmartHelioDS</span>
+        </nav>
+        <h1>Solar Shadow Modeling &amp; PV Anomaly Detection</h1>
+        <p class="case-tldr">
+          Two executed Jupyter notebooks solving a dual physics + ML challenge: 3D tilted-roof shadow ray-plane projection and multi-model unsupervised anomaly consensus on 1-minute photovoltaic power telemetry.
+        </p>
+        <div class="case-actions">
+          <a class="btn btn-primary" href="https://github.com/Akash12740/SmartHelioDS" target="_blank" rel="noopener noreferrer">Notebooks &amp; Reports on GitHub &#8599;</a>
+        </div>
+        <dl class="meta-grid">
+          <div><dt>Domain</dt><dd>Solar Geometry &amp; Anomaly ML</dd></div>
+          <div><dt>Core Stack</dt><dd>pvlib, pysolar, NumPy, scikit-learn</dd></div>
+          <div><dt>Part 1 Check</dt><dd><code>0.0004 m&sup2;</code> library delta</dd></div>
+          <div><dt>Part 2 Check</dt><dd><code>31</code> unanimous anomalies</dd></div>
+        </dl>
       </div>
-      <dl class="kv-strip">
-        <div><dt>Domain</dt><dd>Solar Physics &amp; ML</dd></div>
-        <div><dt>Stack</dt><dd>pvlib, pysolar, NumPy, scikit-learn</dd></div>
-        <div><dt>Part 1 Check</dt><dd><code>0.0004 m&sup2;</code> delta</dd></div>
-        <div><dt>Part 2 Check</dt><dd><code>31</code> consensus points</dd></div>
-      </dl>
-    </div>
+    </section>
 
-    <div class="article-body">
-      <section>
-        <h2>Overview</h2>
-        <div class="diagram">
-          <svg viewBox="0 0 720 172" role="img" aria-labelledby="sh-t sh-d">
-            <title id="sh-t">SmartHelioDS two-part workflow</title>
-            <desc id="sh-d">Part 1 projects chimney corners onto a 30-degree roof plane using pysolar and pvlib and computes convex hull area. Part 2 engineers Delta_P and Ratio_P and intersects Isolation Forest, LOF, and One-Class SVM anomaly flags.</desc>
-            <defs>
-              <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2328"></path>
-              </marker>
-            </defs>
-            <text x="12" y="19" font-family="monospace" font-size="9.5" font-weight="600" fill="#59636e">PART 1: SHADOW GEOMETRY</text>
-            <rect x="10" y="28" width="150" height="44" rx="4" fill="#f6f8fa" stroke="#8c959f"></rect>
-            <text x="85" y="47" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#1f2328">Solar Position</text>
-            <text x="85" y="62" text-anchor="middle" font-family="monospace" font-size="8.8" fill="#59636e">pysolar &amp; pvlib</text>
-            <line x1="160" y1="50" x2="188" y2="50" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-s)"></line>
+    <div class="prose-container">
+      <section class="case-section">
+        <h2>Part 1: Chimney Shadow on a 30&deg; Tilted Roof</h2>
+        <p>
+          Modeled a 1 m tall chimney on a 30&deg; Southeast-facing bungalow roof in Chaukori, Uttarakhand (<code>29.8375&deg; N, 80.0316&deg; E</code>). Solar unit vectors were projected onto the roof plane and bounded with a convex hull to compute shadow area for any timestamp across 2022.
+        </p>
+        <div class="table-wrap" style="margin-top:0.85rem;">
+          <table class="data-table">
+            <thead><tr><th>Check</th><th>Timestamp (IST)</th><th>Computed Area</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td><code>pysolar</code> vector model</td><td class="num">2022-10-08 11:00</td><td class="num">2.0038 m&sup2;</td><td>Cross-library verification</td></tr>
+              <tr><td><code>pvlib</code> vector model</td><td class="num">2022-10-08 11:00</td><td class="num">2.0042 m&sup2;</td><td><code>0.0004 m&sup2;</code> agreement delta</td></tr>
+              <tr><td>Full-year 2022 minimum</td><td class="num">2022-06-14 12:00</td><td class="num">1.2331 m&sup2;</td><td>Near solar noon / summer solstice</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-            <rect x="190" y="28" width="170" height="44" rx="4" fill="#f6f8fa" stroke="#8c959f"></rect>
-            <text x="275" y="47" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#1f2328">3D Plane Projection</text>
-            <text x="275" y="62" text-anchor="middle" font-family="monospace" font-size="8.8" fill="#59636e">30&deg; SE roof, 1 m chimney</text>
-            <line x1="360" y1="50" x2="388" y2="50" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-s)"></line>
+      <section class="case-section" data-demo="solar">
+        <h2>Part 2: Unsupervised PV Anomaly Consensus</h2>
+        <p>Compare how three distinct anomaly detectors agree on 1-minute PV power telemetry (<code>P_exp</code>, <code>P</code>, <code>Delta_P</code>, <code>Ratio_P</code>).</p>
 
-            <rect x="390" y="28" width="144" height="44" rx="4" fill="#ddf4ff" stroke="#0969da"></rect>
-            <text x="462" y="47" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#0550ae">Convex Hull Area</text>
-            <text x="462" y="62" text-anchor="middle" font-family="monospace" font-size="8.8" fill="#0969da">2D/3D footprint</text>
-            <line x1="534" y1="50" x2="562" y2="50" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-s)"></line>
+        <div class="lab-panel">
+          <div class="lab-head">
+            <span class="lab-title">Detector Flag Comparison</span>
+            <div class="seg-group" role="group" aria-label="Highlight detector">
+              <button type="button" class="seg-btn" data-detector="all" aria-pressed="true">All</button>
+              <button type="button" class="seg-btn" data-detector="if" aria-pressed="false">IsoForest</button>
+              <button type="button" class="seg-btn" data-detector="lof" aria-pressed="false">LOF</button>
+              <button type="button" class="seg-btn" data-detector="ocsvm" aria-pressed="false">OCSVM</button>
+              <button type="button" class="seg-btn" data-detector="consensus" aria-pressed="false">Consensus</button>
+            </div>
+          </div>
 
-            <rect x="564" y="28" width="146" height="44" rx="4" fill="#dafbe1" stroke="#1a7f37"></rect>
-            <text x="637" y="47" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#116329">2022 Min Shadow</text>
-            <text x="637" y="62" text-anchor="middle" font-family="monospace" font-size="8.8" fill="#1a7f37">1.2331 m&sup2; (Jun 14)</text>
+          <div class="diagram-box" style="margin-top:0;">
+            <svg viewBox="0 0 680 165" role="img" aria-labelledby="sv-t sv-d">
+              <title id="sv-t">Flagged anomaly counts by unsupervised model</title>
+              <desc id="sv-d">Isolation Forest flagged 145 points, Local Outlier Factor flagged 145, One-Class SVM flagged 170, and all 3 agreed on 31 unanimous points.</desc>
+              <!-- Gridlines -->
+              <line x1="170" y1="16" x2="170" y2="144" stroke="var(--border-strong)"></line>
+              <line x1="395" y1="16" x2="395" y2="144" stroke="var(--border)" stroke-dasharray="3 3"></line>
+              <line x1="620" y1="16" x2="620" y2="144" stroke="var(--border)" stroke-dasharray="3 3"></line>
+              <text x="170" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-subtle)">0</text>
+              <text x="395" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-subtle)">90</text>
+              <text x="620" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-subtle)">180</text>
 
-            <text x="12" y="102" font-family="monospace" font-size="9.5" font-weight="600" fill="#59636e">PART 2: PV ANOMALY DETECTION</text>
-            <rect x="10" y="112" width="150" height="48" rx="4" fill="#f6f8fa" stroke="#8c959f"></rect>
-            <text x="85" y="133" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#1f2328">1-Min PV Telemetry</text>
-            <text x="85" y="148" text-anchor="middle" font-family="monospace" font-size="8.8" fill="#59636e">P_exp, P (1 month)</text>
-            <line x1="160" y1="136" x2="188" y2="136" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-s)"></line>
+              <g data-detector-bar="if" style="transition:opacity 0.16s ease">
+                <text x="158" y="38" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink)">Isolation Forest</text>
+                <rect x="170" y="24" width="362" height="20" rx="4" fill="var(--accent)"></rect>
+                <text x="540" y="39" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--ink)">145</text>
+              </g>
+              <g data-detector-bar="lof" style="transition:opacity 0.16s ease">
+                <text x="158" y="70" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink)">Local Outlier Factor</text>
+                <rect x="170" y="56" width="362" height="20" rx="4" fill="var(--ok)"></rect>
+                <text x="540" y="71" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--ink)">145</text>
+              </g>
+              <g data-detector-bar="ocsvm" style="transition:opacity 0.16s ease">
+                <text x="158" y="102" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink)">One-Class SVM</text>
+                <rect x="170" y="88" width="425" height="20" rx="4" fill="var(--warn)"></rect>
+                <text x="603" y="103" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--ink)">170</text>
+              </g>
+              <g data-detector-bar="consensus" style="transition:opacity 0.16s ease">
+                <text x="158" y="134" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--ink)">All 3 Agree</text>
+                <rect x="170" y="120" width="78" height="20" rx="4" fill="var(--ink)"></rect>
+                <text x="256" y="135" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--ink)">31</text>
+              </g>
+            </svg>
+          </div>
 
-            <rect x="190" y="112" width="152" height="48" rx="4" fill="#f6f8fa" stroke="#8c959f"></rect>
-            <text x="266" y="133" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#1f2328">Features</text>
-            <text x="266" y="148" text-anchor="middle" font-family="monospace" font-size="8.8" fill="#59636e">Delta_P, Ratio_P</text>
-            <line x1="342" y1="136" x2="370" y2="136" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-s)"></line>
+          <div class="table-wrap" style="margin-top:0.85rem;">
+            <table class="data-table">
+              <thead><tr><th>Detector</th><th>Flags</th><th>Core Assumption</th></tr></thead>
+              <tbody>
+                <tr data-detector-row="if"><td>Isolation Forest</td><td class="num">145</td><td>Global isolation path length</td></tr>
+                <tr data-detector-row="lof"><td>Local Outlier Factor</td><td class="num">145</td><td>Local neighborhood density ratio</td></tr>
+                <tr data-detector-row="ocsvm"><td>One-Class SVM</td><td class="num">170</td><td>Support-vector envelope boundary</td></tr>
+                <tr data-detector-row="consensus"><td><strong>Unanimous Consensus</strong></td><td class="num"><strong>31</strong></td><td>Flagged simultaneously by all three models</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
 
-            <rect x="372" y="108" width="162" height="56" rx="4" fill="#ddf4ff" stroke="#0969da"></rect>
-            <text x="453" y="125" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#0550ae">3 Unsupervised Models</text>
-            <text x="453" y="140" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#59636e">IsoForest (145), LOF (145)</text>
-            <text x="453" y="153" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#59636e">One-Class SVM (170)</text>
-            <line x1="534" y1="136" x2="562" y2="136" stroke="#1f2328" stroke-width="1.3" marker-end="url(#arr-s)"></line>
+        <h3>Sample Severe Inverter-Dropout Events (Expected vs. Actual = 0.00)</h3>
+        <div class="diagram-box">
+          <svg viewBox="0 0 680 128" role="img" aria-labelledby="dr-t dr-d">
+            <title id="dr-t">Sample inverter dropout events</title>
+            <desc id="dr-d">Three recorded timestamps where expected PV power exceeded 1496 while actual output dropped to 0.00.</desc>
+            <text x="150" y="34" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink)">2023-10-04 10:20</text>
+            <rect x="160" y="21" width="290" height="17" rx="3" fill="var(--err)" opacity="0.85"></rect>
+            <text x="458" y="34" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink)">P_exp 1524.77 &rarr; P 0.00</text>
 
-            <rect x="564" y="112" width="146" height="48" rx="4" fill="#dafbe1" stroke="#1a7f37"></rect>
-            <text x="637" y="133" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#116329">Consensus Set</text>
-            <text x="637" y="148" text-anchor="middle" font-family="monospace" font-size="8.8" fill="#1a7f37">31 unanimous points</text>
+            <text x="150" y="68" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink)">2023-10-06 14:25</text>
+            <rect x="160" y="55" width="285" height="17" rx="3" fill="var(--err)" opacity="0.72"></rect>
+            <text x="453" y="68" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink)">P_exp 1500.14 &rarr; P 0.00</text>
+
+            <text x="150" y="102" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink)">2023-10-06 10:09</text>
+            <rect x="160" y="89" width="284" height="17" rx="3" fill="var(--err)" opacity="0.62"></rect>
+            <text x="452" y="102" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink)">P_exp 1496.03 &rarr; P 0.00</text>
           </svg>
         </div>
-        <p class="caption">Outputs read directly from executed cells in <code>chimney_shadow_calcproblem1.ipynb</code> and <code>pv_anomaly_detectionproblem2.ipynb</code>.</p>
-      </section>
-
-      <section>
-        <h2>Part 1: Chimney Shadow on a Tilted Roof</h2>
-        <p>Modeled a 1 m tall chimney casting shadows onto a 30&deg; Southeast-facing roof in Chaukori, Uttarakhand (<code>29.8375&deg; N, 80.0316&deg; E</code>). Sun-direction vectors were intersected with the tilted roof plane to project chimney corners and compute convex hull area across 2022.</p>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead><tr><th>Check</th><th>Timestamp (IST)</th><th>Area</th><th>Notes</th></tr></thead>
-            <tbody>
-              <tr><td><code>pysolar</code></td><td class="num">2022-10-08 11:00</td><td class="num">2.0038 m&sup2;</td><td>Cross-library check</td></tr>
-              <tr><td><code>pvlib</code></td><td class="num">2022-10-08 11:00</td><td class="num">2.0042 m&sup2;</td><td><code>0.0004 m&sup2;</code> difference</td></tr>
-              <tr><td>2022 minimum</td><td class="num">2022-06-14 12:00</td><td class="num">1.2331 m&sup2;</td><td>Near solar noon / solstice</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section>
-        <h2>Part 2: PV System Anomaly Detection</h2>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead><tr><th>Detector</th><th>Flagged Points</th><th>Method</th></tr></thead>
-            <tbody>
-              <tr><td>Isolation Forest</td><td class="num">145</td><td>Global isolation path length</td></tr>
-              <tr><td>Local Outlier Factor</td><td class="num">145</td><td>Local density ratio</td></tr>
-              <tr><td>One-Class SVM</td><td class="num">170</td><td>Support-vector envelope</td></tr>
-              <tr><td><strong>All 3 agree</strong></td><td class="num"><strong>31</strong></td><td>Unanimous consensus set</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>Sample Severe Inverter-Dropout Events (Isolation Forest)</h3>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead><tr><th>Datetime</th><th><code>P_exp</code></th><th><code>P</code></th><th><code>Delta_P</code></th><th><code>Ratio_P</code></th></tr></thead>
-            <tbody>
-              <tr><td class="num">2023-10-04 10:20:00</td><td class="num">1524.77</td><td class="num">0.00</td><td class="num">1524.77</td><td class="num">0.0000</td></tr>
-              <tr><td class="num">2023-10-06 14:25:00</td><td class="num">1500.14</td><td class="num">0.00</td><td class="num">1500.14</td><td class="num">0.0000</td></tr>
-              <tr><td class="num">2023-10-06 10:09:00</td><td class="num">1496.03</td><td class="num">0.00</td><td class="num">1496.03</td><td class="num">0.0000</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section>
-        <h2>Next Steps</h2>
-        <ul>
-          <li>Use 3/3 consensus for critical alerts and 2/3 majority voting for maintenance review queues.</li>
-          <li>Feed Part 1&rsquo;s shadow fraction into Part 2&rsquo;s <code>P_exp</code> baseline so recurring structural shade isn&rsquo;t flagged as hardware fault.</li>
-          <li>Add irradiance gating and persistence checks (&ge; 5 consecutive minutes) to suppress passing-cloud noise.</li>
-        </ul>
+        <p class="caption">All values read directly from executed cell outputs in <code>chimney_shadow_calcproblem1.ipynb</code> and <code>pv_anomaly_detectionproblem2.ipynb</code>.</p>
       </section>
     </div>
 
-    <nav class="pager" aria-label="Project navigation">
-      <a href="./energy-forecasting.html">&larr; Previous: Energy Forecasting</a>
-      <a href="../index.html#experience">Experience &rarr;</a>
+    <nav class="prose-container pager" aria-label="Case study navigation">
+      <a class="pager-link" href="./energy-forecasting.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Energy Demand Forecasting</span></a>
+      <a class="pager-link next" href="../index.html#repositories"><span class="pager-dir">Explore &rarr;</span><span class="pager-title">All Public Repositories</span></a>
     </nav>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-row">
-      <span>Akash Saini &middot; <a href="mailto:aksainibits@gmail.com">aksainibits@gmail.com</a></span>
-      <button type="button" class="print-btn" data-print>Print page</button>
+    <div class="container footer-inner">
+      <span>Akash Saini &middot; aksainibits@gmail.com</span>
+      <button type="button" class="text-btn" data-print>Print case study</button>
     </div>
   </footer>
 </body>

@@ -1,24 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Replace base URL https://aksainibits-ai.github.io/portfolio/ after publishing if hosted elsewhere -->
   <url>
     <loc>https://aksainibits-ai.github.io/portfolio/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://aksainibits-ai.github.io/portfolio/projects/rag-document-qa.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://aksainibits-ai.github.io/portfolio/projects/ashu-legal-platform.html</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://aksainibits-ai.github.io/portfolio/projects/fake-news-detection.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://aksainibits-ai.github.io/portfolio/projects/energy-forecasting.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://aksainibits-ai.github.io/portfolio/projects/smarthelio-solar-ml.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
 </urlset>
