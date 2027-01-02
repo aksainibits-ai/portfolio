@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <script>try{var s=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=s==="light"||s==="dark"?s:"light dark"}catch(e){}</script>
-  <title>Energy Demand Time-Series Forecasting — Akash Saini</title>
-  <meta name="description" content="Methodology walkthrough: ADF stationarity testing and 24-month out-of-sample AR/MA/ARIMA/SARIMA benchmarking on AIC, RMSE, and MAPE.">
-  <meta property="og:title" content="Energy Demand Time-Series Forecasting — Akash Saini">
+  <title>Energy Demand Forecasting — Akash Saini</title>
+  <meta name="description" content="Forecasting notes: ADF stationarity tests and a 24-month out-of-sample comparison across AR, MA, ARIMA, and SARIMA using AIC, RMSE, and MAPE.">
+  <meta property="og:title" content="Energy Demand Forecasting — Akash Saini">
   <meta property="og:image" content="https://aksainibits-ai.github.io/portfolio/assets/img/og-preview.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EAS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,10 +25,10 @@
       <div class="header-right">
         <nav aria-label="Primary">
           <ul id="primary-nav" class="nav-links">
-            <li><a href="../index.html#work" aria-current="page">Work</a></li>
-            <li><a href="../index.html#repositories">Repositories</a></li>
+            <li><a href="../index.html#work" aria-current="page">Projects</a></li>
             <li><a href="../index.html#experience">Experience</a></li>
             <li><a href="../index.html#skills">Skills</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
             <li><a class="nav-resume" href="../assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a></li>
           </ul>
         </nav>
@@ -47,18 +47,15 @@
     <section class="case-hero">
       <div class="prose-container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a><span>/</span><a href="../index.html#work">Work</a><span>/</span><span>Energy Forecasting</span>
+          <a href="../index.html">Home</a><span>/</span><a href="../index.html#work">Projects</a><span>/</span><span>Energy Forecasting</span>
         </nav>
-        <h1>Energy Demand Time-Series Forecasting</h1>
+        <h1>Energy Demand Forecasting</h1>
         <p class="case-tldr">
-          A comparative statistical forecasting methodology over 15 years of monthly energy data: Augmented Dickey-Fuller stationarity testing paired with a 24-month out-of-sample benchmark across AR, MA, ARIMA, and SARIMA specifications.
+          Notes on a forecasting setup for 15 years of monthly power demand. It runs Augmented Dickey-Fuller tests before fitting anything, holds out the last 24 months in time order, and compares AR, MA, ARIMA, and SARIMA on AIC, RMSE, and MAPE.
         </p>
-        <div class="case-actions">
-          <a class="btn btn-primary" href="https://github.com/Akash12740/energy-demand-time-series-forecasting" target="_blank" rel="noopener noreferrer">Repository on GitHub &#8599;</a>
-        </div>
         <dl class="meta-grid">
-          <div><dt>Domain</dt><dd>Statistical Forecasting</dd></div>
-          <div><dt>Core Stack</dt><dd>Python, statsmodels, Pandas</dd></div>
+          <div><dt>Area</dt><dd>Time-Series Modeling</dd></div>
+          <div><dt>Stack</dt><dd>Python, statsmodels, Pandas</dd></div>
           <div><dt>Holdout</dt><dd>24 months (temporal split)</dd></div>
           <div><dt>Metrics</dt><dd>AIC, RMSE &amp; MAPE (%)</dd></div>
         </dl>
@@ -67,7 +64,7 @@
 
     <div class="prose-container">
       <section class="case-section">
-        <h2>Forecasting Workflow</h2>
+        <h2>Steps in the workflow</h2>
         <div class="diagram-box">
           <svg viewBox="0 0 720 118" role="img" aria-labelledby="ts-t ts-d">
             <title id="ts-t">Energy demand forecasting workflow</title>
@@ -106,21 +103,21 @@
       </section>
 
       <section class="case-section">
-        <h2>Model Specifications &amp; Evaluation Function</h2>
+        <h2>Models tested &amp; evaluation loop</h2>
         <div class="table-wrap">
           <table class="data-table">
-            <thead><tr><th>Model Family</th><th><code>(p,d,q)</code></th><th><code>(P,D,Q,s)</code></th><th>Role</th></tr></thead>
+            <thead><tr><th>Model</th><th><code>(p,d,q)</code></th><th><code>(P,D,Q,s)</code></th><th>Purpose</th></tr></thead>
             <tbody>
-              <tr><td class="num"><code>AR(2,1,0)</code></td><td class="num">(2, 1, 0)</td><td class="num">(0, 0, 0, 0)</td><td>Autoregressive differenced baseline</td></tr>
+              <tr><td class="num"><code>AR(2,1,0)</code></td><td class="num">(2, 1, 0)</td><td class="num">(0, 0, 0, 0)</td><td>Differenced autoregressive baseline</td></tr>
               <tr><td class="num"><code>MA(0,1,2)</code></td><td class="num">(0, 1, 2)</td><td class="num">(0, 0, 0, 0)</td><td>Moving-average baseline</td></tr>
-              <tr><td class="num"><code>ARIMA(2,1,2)</code></td><td class="num">(2, 1, 2)</td><td class="num">(0, 0, 0, 0)</td><td>Non-seasonal combined model</td></tr>
-              <tr><td class="num"><code>SARIMA(1,1,1)(1,1,1,12)</code></td><td class="num">(1, 1, 1)</td><td class="num">(1, 1, 1, 12)</td><td>Explicit annual seasonality model</td></tr>
+              <tr><td class="num"><code>ARIMA(2,1,2)</code></td><td class="num">(2, 1, 2)</td><td class="num">(0, 0, 0, 0)</td><td>Non-seasonal combined fit</td></tr>
+              <tr><td class="num"><code>SARIMA(1,1,1)(1,1,1,12)</code></td><td class="num">(1, 1, 1)</td><td class="num">(1, 1, 1, 12)</td><td>Adds 12-month annual seasonality</td></tr>
             </tbody>
           </table>
         </div>
 
         <div class="code-block">
-          <div class="code-head"><span>forecast.py (evaluate_models)</span><span>python</span></div>
+          <div class="code-head"><span>evaluate_models excerpt</span><span>python</span></div>
           <pre><code><span class="tok-kw">def</span> <span class="tok-fn">evaluate_models</span>(series: pd.Series, test_months: <span class="tok-cls">int</span> = <span class="tok-num">24</span>) -&gt; pd.DataFrame:
     train, test = series.iloc[:-test_months], series.iloc[-test_months:]
     specs = {
@@ -149,16 +146,16 @@
         </div>
 
         <div class="callout">
-          <strong>Scope Note:</strong> This page documents the statistical modeling methodology. Because the original state-energy dataset and benchmark output tables are not committed to the public repository, no unverified error-reduction percentage is claimed here.
+          <strong>Heads up on results:</strong> I'm only sharing the modeling approach on this page. The original state-level energy dataset and output tables aren't bundled here, so I left out percentage error-reduction claims rather than quoting numbers I can't back up directly.
         </div>
       </section>
 
       <section class="case-section">
-        <h2>Production Extensions</h2>
+        <h2>Things I'd add for real grid use</h2>
         <ul>
-          <li>Replace the single 24-month holdout with rolling-origin cross-validation across multiple seasonal cycles.</li>
-          <li>Add exogenous weather drivers (cooling/heating degree-days) in <code>SARIMAX(..., exog=...)</code> and run Ljung-Box tests on residuals.</li>
-          <li>Emit 80% / 95% confidence bounds alongside point forecasts for grid reserve planning.</li>
+          <li>Swap the single 24-month split for rolling-origin cross-validation across multiple years.</li>
+          <li>Feed weather variables (cooling and heating degree-days) into <code>SARIMAX(..., exog=...)</code> and run Ljung-Box checks on the residuals.</li>
+          <li>Return 80% and 95% prediction intervals alongside point forecasts.</li>
         </ul>
       </section>
     </div>
@@ -172,7 +169,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>Akash Saini &middot; aksainibits@gmail.com</span>
-      <button type="button" class="text-btn" data-print>Print case study</button>
+      <button type="button" class="text-btn" data-print>Print page</button>
     </div>
   </footer>
 </body>

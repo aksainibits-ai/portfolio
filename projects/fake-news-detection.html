@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <script>try{var s=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=s==="light"||s==="dark"?s:"light dark"}catch(e){}</script>
   <title>Fake News Detection Pipeline — Akash Saini</title>
-  <meta name="description" content="NLP text classification pipeline with NLTK cleaning, TF-IDF (1,2)-grams, 5-fold GridSearchCV, and an interactive token-preprocessing inspector.">
+  <meta name="description" content="NLP classification pipeline using NLTK cleanup, TF-IDF (1,2)-grams, 5-fold GridSearchCV, and an interactive text-cleaning trace.">
   <meta property="og:title" content="Fake News Detection Pipeline — Akash Saini">
   <meta property="og:image" content="https://aksainibits-ai.github.io/portfolio/assets/img/og-preview.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EAS%3C/text%3E%3C/svg%3E">
@@ -26,10 +26,10 @@
       <div class="header-right">
         <nav aria-label="Primary">
           <ul id="primary-nav" class="nav-links">
-            <li><a href="../index.html#work" aria-current="page">Work</a></li>
-            <li><a href="../index.html#repositories">Repositories</a></li>
+            <li><a href="../index.html#work" aria-current="page">Projects</a></li>
             <li><a href="../index.html#experience">Experience</a></li>
             <li><a href="../index.html#skills">Skills</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
             <li><a class="nav-resume" href="../assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a></li>
           </ul>
         </nav>
@@ -48,33 +48,30 @@
     <section class="case-hero">
       <div class="prose-container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a><span>/</span><a href="../index.html#work">Work</a><span>/</span><span>Fake News Detection</span>
+          <a href="../index.html">Home</a><span>/</span><a href="../index.html#work">Projects</a><span>/</span><span>Fake News Detection</span>
         </nav>
         <h1>Fake News Detection Pipeline</h1>
         <p class="case-tldr">
-          A leak-free binary text classification pipeline pairing NLTK normalization and sublinear (1,2)-gram TF-IDF inside scikit-learn <code>Pipeline</code> objects, tuned with 5-fold stratified <code>GridSearchCV</code> across three model families.
+          Text classification project built around NLTK preprocessing and sublinear (1,2)-gram TF-IDF inside scikit-learn's <code>Pipeline</code> so validation folds don't leak vocabulary. I compared three linear/probabilistic classifiers with 5-fold stratified <code>GridSearchCV</code>.
         </p>
-        <div class="case-actions">
-          <a class="btn btn-primary" href="https://github.com/Akash12740/fake-news-detection-nlp" target="_blank" rel="noopener noreferrer">Source on GitHub &#8599;</a>
-        </div>
         <dl class="meta-grid">
-          <div><dt>Domain</dt><dd>Binary Text Classification</dd></div>
-          <div><dt>Core Stack</dt><dd>Python, NLTK, scikit-learn, joblib</dd></div>
-          <div><dt>Reported Accuracy</dt><dd>95% (held-out split)</dd></div>
-          <div><dt>Validation</dt><dd>5-fold CV, stratified 80/20</dd></div>
+          <div><dt>Area</dt><dd>Binary Text Classification</dd></div>
+          <div><dt>Stack</dt><dd>Python, NLTK, scikit-learn, joblib</dd></div>
+          <div><dt>Accuracy</dt><dd>95% (held-out split)</dd></div>
+          <div><dt>Split</dt><dd>5-fold CV, stratified 80/20</dd></div>
         </dl>
       </div>
     </section>
 
     <div class="prose-container">
       <section class="case-section">
-        <h2>Interactive Text Preprocessor Inspector</h2>
-        <p>Step through the exact cleaning stages implemented in <code>TextPreprocessor.clean()</code> inside <code>train.py</code> on any sample or custom headline.</p>
+        <h2>Try the text cleaner</h2>
+        <p>Type any headline or pick one of the samples to watch each preprocessing step run in order.</p>
 
         <div class="lab-panel" data-demo="nlp">
           <div class="lab-head">
-            <span class="lab-title">Live Cleaning Trace</span>
-            <span class="lab-note">Browser JS mirrors train.py regex/stopword stages (simplified suffix step for WordNet)</span>
+            <span class="lab-title">Cleaning Trace</span>
+            <span class="lab-note">Browser JS mirrors the Python regex and stopword steps (with a simple suffix step in place of WordNet)</span>
           </div>
           <div class="lab-presets">
             <button type="button" class="preset-btn" data-nlp-preset="<b>BREAKING!</b> Miracle overnight pill melts 50 pounds — visit https://spam.example/win NOW!!">Clickbait headline</button>
@@ -88,7 +85,7 @@
       </section>
 
       <section class="case-section">
-        <h2>Pipeline &amp; Model Sweep</h2>
+        <h2>Pipeline &amp; models compared</h2>
         <div class="diagram-box">
           <svg viewBox="0 0 720 116" role="img" aria-labelledby="fn-t fn-d">
             <title id="fn-t">Fake News Detection NLP Pipeline</title>
@@ -126,17 +123,17 @@
 
         <div class="table-wrap" style="margin-top:1rem;">
           <table class="data-table">
-            <thead><tr><th>Estimator</th><th>Hyperparameter Grid</th><th>Notes</th></tr></thead>
+            <thead><tr><th>Estimator</th><th>Grid searched</th><th>Notes</th></tr></thead>
             <tbody>
-              <tr><td><code>MultinomialNB</code></td><td class="num"><code>alpha: [0.1, 0.5, 1.0]</code></td><td>Fast probabilistic baseline</td></tr>
-              <tr><td><code>LogisticRegression</code></td><td class="num"><code>C: [0.5, 1.0, 5.0]</code></td><td><code>max_iter=1000</code>, L2-regularized</td></tr>
+              <tr><td><code>MultinomialNB</code></td><td class="num"><code>alpha: [0.1, 0.5, 1.0]</code></td><td>Fast baseline</td></tr>
+              <tr><td><code>LogisticRegression</code></td><td class="num"><code>C: [0.5, 1.0, 5.0]</code></td><td><code>max_iter=1000</code>, L2 penalty</td></tr>
               <tr><td><code>PassiveAggressiveClassifier</code></td><td class="num"><code>C: [0.1, 0.5, 1.0]</code></td><td><code>max_iter=1000, random_state=42</code></td></tr>
             </tbody>
           </table>
         </div>
 
         <div class="code-block">
-          <div class="code-head"><span>train.py</span><span>python</span></div>
+          <div class="code-head"><span>training excerpt</span><span>python</span></div>
           <pre><code>pipe = <span class="tok-cls">Pipeline</span>([
     (<span class="tok-str">"tfidf"</span>, <span class="tok-cls">TfidfVectorizer</span>(ngram_range=(<span class="tok-num">1</span>, <span class="tok-num">2</span>), max_features=<span class="tok-num">15000</span>, sublinear_tf=<span class="tok-kw">True</span>)),
     (<span class="tok-str">"clf"</span>, estimator),
@@ -148,13 +145,13 @@ preds = search.<span class="tok-fn">predict</span>(X_test)
         </div>
 
         <div class="callout">
-          <strong>Verification Note:</strong> The repository README and resume report <strong>95% accuracy</strong> on held-out news test data. Without <code>--data</code>, <code>train.py</code> runs on a small built-in fallback corpus to verify training and <code>joblib</code> export end-to-end.
+          <strong>About the accuracy number:</strong> On the held-out news test split I reported <strong>95% accuracy</strong>. If no CSV is passed in via <code>--data</code>, the script falls back to a tiny built-in sample dataset just to smoke-test training and <code>joblib</code> saving.
         </div>
       </section>
     </div>
 
     <nav class="prose-container pager" aria-label="Case study navigation">
-      <a class="pager-link" href="./ashu-legal-platform.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Bilingual Legal AI Platform</span></a>
+      <a class="pager-link" href="./ashu-legal-platform.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Bilingual Legal Info Site</span></a>
       <a class="pager-link next" href="./energy-forecasting.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Energy Demand Forecasting</span></a>
     </nav>
   </main>
@@ -162,7 +159,7 @@ preds = search.<span class="tok-fn">predict</span>(X_test)
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>Akash Saini &middot; aksainibits@gmail.com</span>
-      <button type="button" class="text-btn" data-print>Print case study</button>
+      <button type="button" class="text-btn" data-print>Print page</button>
     </div>
   </footer>
 </body>

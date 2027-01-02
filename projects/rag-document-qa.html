@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <script>try{var s=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=s==="light"||s==="dark"?s:"light dark"}catch(e){}</script>
   <title>RAG Document Q&amp;A Assistant — Akash Saini</title>
-  <meta name="description" content="FAISS-backed RAG pipeline with cosine similarity gating, citation-grounded prompts, and an interactive in-browser threshold simulator.">
+  <meta name="description" content="Notes on my FAISS-backed RAG Q&A tool with a cosine similarity cutoff, source citations, and an in-browser threshold simulator.">
   <meta property="og:title" content="RAG Document Q&amp;A Assistant — Akash Saini">
   <meta property="og:image" content="https://aksainibits-ai.github.io/portfolio/assets/img/og-preview.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EAS%3C/text%3E%3C/svg%3E">
@@ -26,10 +26,10 @@
       <div class="header-right">
         <nav aria-label="Primary">
           <ul id="primary-nav" class="nav-links">
-            <li><a href="../index.html#work" aria-current="page">Work</a></li>
-            <li><a href="../index.html#repositories">Repositories</a></li>
+            <li><a href="../index.html#work" aria-current="page">Projects</a></li>
             <li><a href="../index.html#experience">Experience</a></li>
             <li><a href="../index.html#skills">Skills</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
             <li><a class="nav-resume" href="../assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a></li>
           </ul>
         </nav>
@@ -48,41 +48,40 @@
     <section class="case-hero">
       <div class="prose-container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a><span>/</span><a href="../index.html#work">Work</a><span>/</span><span>RAG Document Q&amp;A</span>
+          <a href="../index.html">Home</a><span>/</span><a href="../index.html#work">Projects</a><span>/</span><span>RAG Document Q&amp;A</span>
         </nav>
         <h1>RAG Document Q&amp;A Assistant</h1>
         <p class="case-tldr">
-          A lightweight Retrieval-Augmented Generation pipeline that mitigates out-of-context hallucinations through L2-normalized FAISS vector search, cosine similarity gating, and mandatory passage-level citations.
+          I built a small document Q&amp;A tool that stays quiet when nothing in the uploaded files matches the question. It embeds chunks in FAISS, applies a cosine score cutoff, and tags every passage it hands to the prompt so you can verify where an answer came from.
         </p>
         <div class="case-actions">
-          <a class="btn btn-primary" href="https://huggingface.co/spaces/Akash12740/rag-document-qa-demo" target="_blank" rel="noopener noreferrer">Open Live HF Space &#8599;</a>
-          <a class="btn btn-secondary" href="https://github.com/Akash12740/rag-document-qa-assistant" target="_blank" rel="noopener noreferrer">Source on GitHub &#8599;</a>
+          <a class="btn btn-primary" href="https://huggingface.co/spaces/Akash12740/rag-document-qa-demo" target="_blank" rel="noopener noreferrer">Open live demo &#8599;</a>
         </div>
         <dl class="meta-grid">
-          <div><dt>Domain</dt><dd>Applied LLM / Grounded QA</dd></div>
-          <div><dt>Core Stack</dt><dd>Python, FAISS, Sentence-Transformers</dd></div>
-          <div><dt>Gate Cutoff</dt><dd><code>min_score=0.25</code></dd></div>
-          <div><dt>Live Demo</dt><dd>Hugging Face Space</dd></div>
+          <div><dt>Area</dt><dd>Applied LLM / Grounded Q&amp;A</dd></div>
+          <div><dt>Stack</dt><dd>Python, FAISS, Sentence-Transformers</dd></div>
+          <div><dt>Cutoff</dt><dd><code>min_score=0.25</code></dd></div>
+          <div><dt>Hosted on</dt><dd>Hugging Face Space</dd></div>
         </dl>
       </div>
     </section>
 
     <div class="prose-container">
       <section class="case-section">
-        <h2>Interactive Similarity Gate Simulator</h2>
-        <p>Test how a relevance cutoff stops off-topic queries from reaching the generator. Loaded with the exact two sample passages from <code>app.py</code>.</p>
+        <h2>Try the similarity cutoff</h2>
+        <p>Move the slider or click a sample question to see what gets dropped before a prompt is ever built. The two passages below are the exact sample docs loaded in the live app.</p>
 
         <div class="lab-panel" data-demo="rag">
           <div class="lab-head">
-            <span class="lab-title">Cosine Threshold Explorer</span>
-            <span class="lab-note">In-browser lexical BoW approximation (live HF Space uses all-MiniLM-L6-v2)</span>
+            <span class="lab-title">Cutoff Explorer</span>
+            <span class="lab-note">Browser version uses word-overlap scoring; the hosted Space uses all-MiniLM-L6-v2</span>
           </div>
 
           <div class="lab-presets">
-            <button type="button" class="preset-btn" data-preset-query="How does RAG mitigate hallucinations with citations?">Hallucination mitigation</button>
+            <button type="button" class="preset-btn" data-preset-query="How does RAG mitigate hallucinations with citations?">Grounded citations</button>
             <button type="button" class="preset-btn" data-preset-query="How are embedding services deployed with Docker and Kubernetes?">Docker &amp; Kubernetes</button>
-            <button type="button" class="preset-btn" data-preset-query="What is the role of cosine similarity thresholds?">Similarity thresholds</button>
-            <button type="button" class="preset-btn" data-preset-query="What is the weather forecast in Tokyo tomorrow?">Out-of-scope query</button>
+            <button type="button" class="preset-btn" data-preset-query="What is the role of cosine similarity thresholds?">Cosine thresholds</button>
+            <button type="button" class="preset-btn" data-preset-query="What is the weather forecast in Tokyo tomorrow?">Off-topic question</button>
           </div>
 
           <div class="lab-input-row">
@@ -101,7 +100,7 @@
       </section>
 
       <section class="case-section">
-        <h2>Architecture</h2>
+        <h2>How it works</h2>
         <div class="diagram-box">
           <svg viewBox="0 0 720 170" role="img" aria-labelledby="rag-t rag-d">
             <title id="rag-t">RAG Document Q&amp;A Pipeline Architecture</title>
@@ -150,13 +149,13 @@
             <text x="571" y="153" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--err)">INSUFFICIENT_CONTEXT (abstain)</text>
           </svg>
         </div>
-        <p class="caption">Because embeddings are L2-normalized before indexing, inner product in <code>faiss.IndexFlatIP</code> equals exact cosine similarity.</p>
+        <p class="caption">Normalizing every vector to unit length makes inner product in <code>faiss.IndexFlatIP</code> equal exact cosine similarity.</p>
       </section>
 
       <section class="case-section">
-        <h2>Core Implementation</h2>
+        <h2>Core retrieval code</h2>
         <div class="code-block">
-          <div class="code-head"><span>app.py</span><span>python</span></div>
+          <div class="code-head"><span>retrieval excerpt</span><span>python</span></div>
           <pre><code><span class="tok-kw">def</span> <span class="tok-fn">retrieve</span>(self, query: <span class="tok-cls">str</span>, top_k: <span class="tok-cls">int</span> = <span class="tok-num">3</span>, min_score: <span class="tok-cls">float</span> = <span class="tok-num">0.25</span>):
     <span class="tok-kw">if</span> self.index <span class="tok-kw">is None or not</span> self.chunks:
         <span class="tok-kw">return</span> []
@@ -176,21 +175,21 @@
     <span class="tok-kw">return</span> <span class="tok-str">"System: Answer strictly using the verified context below. Cite [doc_id | chunk].\n\nContext:\n"</span> + <span class="tok-str">"\n\n"</span>.join(blocks) + <span class="tok-str">f"\n\nQuestion: {query}\nGrounded Answer:"</span></code></pre>
         </div>
         <div class="callout">
-          <strong>Production Next Steps:</strong> Combine BM25 + dense retrieval via Reciprocal Rank Fusion for exact identifiers, tune the cutoff on a labeled eval set (Precision@k / Recall@k / false-abstention rate), and persist FAISS indexes on disk with document hashing.
+          <strong>What I'd change next:</strong> Dense search misses exact IDs and codes, so I'd add BM25 alongside FAISS with Reciprocal Rank Fusion. I'd also pick <code>min_score</code> against a labeled eval set instead of eyeballing 0.25, and save indexes to disk keyed by file hash so restarts don't re-embed everything.
         </div>
       </section>
     </div>
 
     <nav class="prose-container pager" aria-label="Case study navigation">
-      <a class="pager-link" href="../index.html#work"><span class="pager-dir">&larr; Back to</span><span class="pager-title">All Selected Work</span></a>
-      <a class="pager-link next" href="./ashu-legal-platform.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Bilingual Legal AI Platform</span></a>
+      <a class="pager-link" href="../index.html#work"><span class="pager-dir">&larr; Back to</span><span class="pager-title">All Projects</span></a>
+      <a class="pager-link next" href="./ashu-legal-platform.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Bilingual Legal Info Site</span></a>
     </nav>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>Akash Saini &middot; aksainibits@gmail.com</span>
-      <button type="button" class="text-btn" data-print>Print case study</button>
+      <button type="button" class="text-btn" data-print>Print page</button>
     </div>
   </footer>
 </body>

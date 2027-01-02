@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <script>try{var s=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=s==="light"||s==="dark"?s:"light dark"}catch(e){}</script>
-  <title>Bilingual Legal Info &amp; AI Platform — Akash Saini</title>
-  <meta name="description" content="Case study: Production Next.js 15, React 19, TypeScript, Supabase Postgres/RLS, and OpenAI legal information platform with 7 contract-test scripts.">
-  <meta property="og:title" content="Bilingual Legal Info &amp; AI Platform — Akash Saini">
+  <title>Bilingual Legal Info Site — Akash Saini</title>
+  <meta name="description" content="Notes on building an English and Hindi legal information site with Next.js 15, TypeScript, Supabase RLS, OpenAI fallback logic, and automated checks.">
+  <meta property="og:title" content="Bilingual Legal Info Site — Akash Saini">
   <meta property="og:image" content="https://aksainibits-ai.github.io/portfolio/assets/img/og-preview.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EAS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,10 +25,10 @@
       <div class="header-right">
         <nav aria-label="Primary">
           <ul id="primary-nav" class="nav-links">
-            <li><a href="../index.html#work" aria-current="page">Work</a></li>
-            <li><a href="../index.html#repositories">Repositories</a></li>
+            <li><a href="../index.html#work" aria-current="page">Projects</a></li>
             <li><a href="../index.html#experience">Experience</a></li>
             <li><a href="../index.html#skills">Skills</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
             <li><a class="nav-resume" href="../assets/resume-akash-saini.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a></li>
           </ul>
         </nav>
@@ -47,32 +47,31 @@
     <section class="case-hero">
       <div class="prose-container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a><span>/</span><a href="../index.html#work">Work</a><span>/</span><span>ashu-website</span>
+          <a href="../index.html">Home</a><span>/</span><a href="../index.html#work">Projects</a><span>/</span><span>Bilingual Legal Site</span>
         </nav>
-        <h1>Bilingual Legal Info &amp; AI Platform</h1>
+        <h1>Bilingual Legal Info Site</h1>
         <p class="case-tldr">
-          A production full-stack Next.js 15 and TypeScript web platform (English &amp; Hindi) combining public legal information, a curated + OpenAI-backed assistant, private office workflows secured with Supabase Row Level Security, and automated contract tests.
+          I built and shipped an English and Hindi web app in Next.js 15 and TypeScript. Public visitors get legal guides, FAQs, and a guided Q&amp;A helper; private office pages sit behind Supabase Auth and Postgres row-level security.
         </p>
         <div class="case-actions">
-          <a class="btn btn-primary" href="https://ashu-website-two.vercel.app/en" target="_blank" rel="noopener noreferrer">Open Live Site &#8599;</a>
-          <a class="btn btn-secondary" href="https://github.com/aksainibits-ai/ashu-website" target="_blank" rel="noopener noreferrer">Source on GitHub &#8599;</a>
+          <a class="btn btn-primary" href="https://ashu-website-two.vercel.app/en" target="_blank" rel="noopener noreferrer">Open live site &#8599;</a>
         </div>
         <dl class="meta-grid">
           <div><dt>Frontend</dt><dd>Next.js 15, React 19, TypeScript</dd></div>
-          <div><dt>Data &amp; Auth</dt><dd>Supabase Auth, Postgres RLS</dd></div>
-          <div><dt>AI Layer</dt><dd>OpenAI API + deterministic KB</dd></div>
-          <div><dt>Quality Gates</dt><dd>7 contract tests + Lighthouse CI</dd></div>
+          <div><dt>Auth &amp; DB</dt><dd>Supabase Auth, Postgres RLS</dd></div>
+          <div><dt>Assistant</dt><dd>OpenAI API + curated KB</dd></div>
+          <div><dt>Checks</dt><dd>7 test scripts, Lighthouse CI</dd></div>
         </dl>
       </div>
     </section>
 
     <div class="prose-container">
       <section class="case-section">
-        <h2>System Architecture</h2>
+        <h2>How the app fits together</h2>
         <div class="diagram-box">
           <svg viewBox="0 0 720 176" role="img" aria-labelledby="ashu-t ashu-d">
-            <title id="ashu-t">ashu-website Full-Stack Architecture</title>
-            <desc id="ashu-d">Bilingual English and Hindi App Router routes hit rate-limited Next.js handlers backed by an optional OpenAI API assistant with deterministic curated fallback, authz middleware, and Supabase Postgres with Row Level Security.</desc>
+            <title id="ashu-t">Bilingual Legal Info Site Architecture</title>
+            <desc id="ashu-d">Bilingual English and Hindi App Router routes hit rate-limited Next.js handlers backed by an optional OpenAI API assistant with deterministic curated fallback, auth checks, and Supabase Postgres with Row Level Security.</desc>
             <defs>
               <marker id="arr-ashu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"></path></marker>
             </defs>
@@ -85,14 +84,14 @@
 
             <rect x="190" y="54" width="142" height="66" rx="6" fill="var(--surface-2)" stroke="var(--border-strong)"></rect>
             <text x="261" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="var(--ink)">Middleware &amp; Guards</text>
-            <text x="261" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-muted)">authz.ts</text>
-            <text x="261" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-muted)">rate-limit.ts</text>
+            <text x="261" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-muted)">role checks</text>
+            <text x="261" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-muted)">rate limiting</text>
 
             <line x1="332" y1="70" x2="386" y2="42" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arr-ashu)"></line>
             <line x1="332" y1="104" x2="386" y2="132" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arr-ashu)"></line>
 
             <rect x="388" y="14" width="166" height="56" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"></rect>
-            <text x="471" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--accent)">lib/ashu-ai Assistant</text>
+            <text x="471" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--accent)">Guided Legal Assistant</text>
             <text x="471" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="var(--accent)">OpenAI API + curated KB</text>
 
             <rect x="388" y="106" width="166" height="56" rx="6" fill="var(--ok-soft)" stroke="var(--ok)"></rect>
@@ -104,41 +103,45 @@
 
             <rect x="584" y="54" width="126" height="66" rx="6" fill="var(--surface-2)" stroke="var(--border-strong)"></rect>
             <text x="647" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--ink)">Vercel + CI</text>
-            <text x="647" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--ink-muted)">blog cron jobs</text>
+            <text x="647" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--ink-muted)">scheduled posts</text>
             <text x="647" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--ink-muted)">Lighthouse CI</text>
           </svg>
         </div>
-        <p class="caption">Module layout verified directly from <code>aksainibits-ai/ashu-website</code> (<code>lib/</code>, <code>sql/</code>, <code>package.json</code>).</p>
+        <p class="caption">Deployed on Vercel with separate English and Hindi routes under <code>/en/</code> and <code>/hi/</code>.</p>
       </section>
 
       <section class="case-section">
-        <h2>Engineering Highlights</h2>
-        <ul>
-          <li><strong>Graceful AI degradation:</strong> The guided legal assistant (<code>lib/ashu-ai</code>) integrates the OpenAI API optionally while falling back to a curated, deterministic legal knowledge base so core user flows never break without an API key or during outages.</li>
-          <li><strong>Security &amp; schema discipline:</strong> Private office workflows run on Supabase Auth and Postgres with explicit SQL schemas (<code>sql/schema.sql</code>, <code>sql/production_schema.sql</code>), Row Level Security policies, authorization checks (<code>lib/authz.ts</code>), and request rate limiting (<code>lib/rate-limit.ts</code>).</li>
-          <li><strong>Bilingual SEO &amp; scheduled publishing:</strong> Parallel <code>/en/</code> and <code>/hi/</code> routes covering practice areas, FAQs, courts, legal guide, and automated blog generation (<code>lib/blog-generation.ts</code>, <code>lib/seo.ts</code>).</li>
-        </ul>
+        <h2>Main design choices</h2>
+        <p>
+          The guided assistant uses the OpenAI API when a key is present, but falls back to a curated local knowledge base if the API key isn't set or an upstream call fails. That way visitors still get consistent answers instead of an error screen.
+        </p>
+        <p>
+          Private office data lives in Supabase Postgres with explicit SQL schemas and Row Level Security policies. Route handlers also check user authorization and apply rate limits before touching the database or calling the model.
+        </p>
+        <p>
+          All public content (practice areas, FAQs, courts, legal guides, and scheduled blog posts) exists in parallel English and Hindi routes with matching SEO metadata.
+        </p>
 
-        <h3>Contract Testing &amp; Verification Scripts (<code>package.json</code>)</h3>
+        <h3>Automated checks I run before deploys</h3>
         <div class="table-wrap">
           <table class="data-table">
-            <thead><tr><th>Script</th><th>Target File</th><th>What It Checks</th></tr></thead>
+            <thead><tr><th>Check</th><th>What it verifies</th></tr></thead>
             <tbody>
-              <tr><td class="num"><code>test:seo</code></td><td><code>scripts/seo-smoke.mjs</code></td><td>SEO metadata &amp; bilingual route smoke checks</td></tr>
-              <tr><td class="num"><code>test:ai-contract</code></td><td><code>scripts/ashu-ai-contract.mjs</code></td><td>Assistant request/response contract</td></tr>
-              <tr><td class="num"><code>test:ai-knowledge-contract</code></td><td><code>scripts/ai-knowledge-contract.mjs</code></td><td>Curated legal knowledge base integrity</td></tr>
-              <tr><td class="num"><code>test:ai-provider-contract</code></td><td><code>scripts/ai-provider-contract.mjs</code></td><td>Optional OpenAI provider fallback behavior</td></tr>
-              <tr><td class="num"><code>test:contact-capture</code></td><td><code>scripts/contact-capture-contract.mjs</code></td><td>Inquiry capture &amp; validation contract</td></tr>
-              <tr><td class="num"><code>test:pwa-contract</code></td><td><code>scripts/pwa-contract.mjs</code></td><td>PWA manifest &amp; asset contract</td></tr>
-              <tr><td class="num"><code>test:premium-design-contract</code></td><td><code>scripts/premium-design-contract.mjs</code></td><td>Design consistency &amp; regression guardrails</td></tr>
+              <tr><td class="num"><code>test:seo</code></td><td>Meta tags and bilingual route smoke checks</td></tr>
+              <tr><td class="num"><code>test:ai-contract</code></td><td>Assistant request and response shape</td></tr>
+              <tr><td class="num"><code>test:ai-knowledge-contract</code></td><td>Curated legal knowledge base entries stay valid</td></tr>
+              <tr><td class="num"><code>test:ai-provider-contract</code></td><td>Fallback kicks in cleanly when OpenAI isn't available</td></tr>
+              <tr><td class="num"><code>test:contact-capture</code></td><td>Contact form payload validation</td></tr>
+              <tr><td class="num"><code>test:pwa-contract</code></td><td>Web manifest and icon/asset paths</td></tr>
+              <tr><td class="num"><code>test:premium-design-contract</code></td><td>Layout and styling regression checks</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <section class="case-section">
-        <h2>Why This Matters for AI/ML Teams</h2>
-        <p>Many ML candidates stop at local Jupyter notebooks. Shipping <code>ashu-website</code> demonstrates end-to-end product execution: strict TypeScript (<code>tsc --noEmit</code>), database security (Postgres RLS), deterministic fallbacks around non-deterministic LLM APIs, automated contract tests, and continuous performance auditing via Lighthouse CI.</p>
+        <h2>What this taught me</h2>
+        <p>Keeping strict TypeScript (<code>tsc --noEmit</code>), database permissions, and fallback logic working together took far more time than wiring up the LLM prompt itself. Most bugs I caught early came from those 7 small check scripts and Lighthouse CI runs, not from manual clicking.</p>
       </section>
     </div>
 
@@ -151,7 +154,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>Akash Saini &middot; aksainibits@gmail.com</span>
-      <button type="button" class="text-btn" data-print>Print case study</button>
+      <button type="button" class="text-btn" data-print>Print page</button>
     </div>
   </footer>
 </body>
